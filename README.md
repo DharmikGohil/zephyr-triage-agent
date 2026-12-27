@@ -48,7 +48,7 @@ uv sync
 PYTHONPATH=src uv run python -m bootstrap.cli "drivers: can: mcan: wrong timing on nucleo_g474re"
 ```
 
-Other commands: `make dev` (API on port 8000), `make mcp` (MCP server on port 8001), `make eval`, `make check` (everything CI runs).
+Other commands: `make dev` (API and demo page on port 8000), `make mcp` (MCP server on port 8001), `make eval`, `make check` (everything CI runs).
 
 To run the API and the MCP server as two containers:
 
@@ -63,6 +63,7 @@ API_TOKEN=choose-one MCP_TOKEN=choose-another docker compose up --build
 - [Where knowledge lives](docs/KNOWLEDGE.md): ontology, search index or prompt
 - [Evaluation](docs/EVALUATION.md): ground truth, experiments and why it misses
 - [API and tools](docs/API.md)
+- [Deployment](docs/DEPLOYMENT.md)
 - [Limitations](docs/LIMITATIONS.md)
 
 Data comes from the Zephyr repository under Apache-2.0; see [the notice](triage-backend/data/NOTICE.md). This project is not affiliated with the Zephyr Project.

@@ -22,6 +22,8 @@ from infrastructure.workflow.langgraph_triage_workflow import (
 )
 from presentation.mcp.triage_mcp_server import ServerAuth, create_mcp_server
 
+DEMO_RUNS_KEPT = 200
+
 
 @dataclass(frozen=True)
 class Container:
@@ -56,5 +58,6 @@ async def open_container(settings: Settings) -> AsyncIterator[Container]:
             build_classifier(registry),
             DraftReplyUseCase(registry.language_model),
             AsyncSqliteSaver(connection, serde=state_serializer()),
+            keep_last=DEMO_RUNS_KEPT if settings.public_demo else None,
         )
         yield Container(workflow, tools)

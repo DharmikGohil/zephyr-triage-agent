@@ -8,3 +8,4 @@
 - **Confidence is a share, not a probability.** 60% means 60% of the evidence, not a 60% chance of being right.
 - **One shared token**, not OAuth. `StaticTokenVerifier` is the place to add a real token check.
 - **Documentation is from the latest version**, which may not match the reporter's release.
+- **The demo shows the version without a language model**, which is the one the scores are for.

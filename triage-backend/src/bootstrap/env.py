@@ -21,6 +21,9 @@ class Settings(BaseSettings):
 
     api_token: str = ""
 
+    # A public demo: no sign-in, no paid model, no live GitHub calls, and a cap on use.
+    public_demo: bool = False
+
     # Leave the URL empty to run the tools inside the API process.
     mcp_url: str = ""
     mcp_token: str = ""
@@ -33,6 +36,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def tokens_in_production(self) -> Self:
+        if self.public_demo:
+            return self
         if self.app_env == PRODUCTION and not (self.api_token and self.mcp_token):
             raise ValueError("API_TOKEN and MCP_TOKEN are required in production.")
         return self
@@ -41,7 +46,8 @@ class Settings(BaseSettings):
         return InfrastructureConfig(
             data_dir=self.data_dir,
             github_token=self.github_token,
-            anthropic_api_key=self.anthropic_api_key,
+            # Strangers must not be able to spend the owner's credit.
+            anthropic_api_key="" if self.public_demo else self.anthropic_api_key,
             anthropic_model=self.anthropic_model,
         )
 

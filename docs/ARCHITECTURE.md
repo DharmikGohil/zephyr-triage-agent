@@ -8,7 +8,7 @@ Dependencies point inwards only. `import-linter` checks this in CI.
 triage-backend/
 ├── src/
 │   ├── bootstrap/        settings, wiring, entry points (API, MCP server, command line)
-│   ├── presentation/     api/ (FastAPI), mcp/ (tool server), cli/
+│   ├── presentation/     api/ (FastAPI), mcp/ (tool server), web/ (demo page), cli/
 │   ├── infrastructure/   everything that touches a library or the outside world
 │   │   ├── workflow/     the LangGraph graph and its saved state
 │   │   ├── search/       chunking, BM25, embeddings, Chroma, rank fusion

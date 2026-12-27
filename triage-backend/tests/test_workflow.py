@@ -21,12 +21,13 @@ ISSUE = Issue("can: spi: wrong timing")
 APPROVE = ReviewDecision(ReviewAction.APPROVE, "Asha")
 
 
-def workflow(connection, tools=None):
+def workflow(connection, tools=None, keep_last=None):
     return LangGraphTriageWorkflow(
         GatherEvidenceUseCase(tools or FakeTools()),
         ClassifyIssueUseCase(AreaRanker(PROFILES), None),
         DraftReplyUseCase(None),
         AsyncSqliteSaver(connection, serde=state_serializer()),
+        keep_last,
     )
 
 
@@ -89,3 +90,11 @@ async def test_with_every_tool_down_the_reviewer_is_told(db):
 async def test_an_unknown_run_is_not_found(db):
     with pytest.raises(TriageNotFoundError):
         await workflow(db).get("nope")
+
+
+async def test_only_the_newest_runs_are_kept_when_asked(db):
+    flow = workflow(db, keep_last=1)
+    first, second = await flow.start(ISSUE), await flow.start(ISSUE)
+    assert await flow.get(second.id) == second
+    with pytest.raises(TriageNotFoundError):
+        await flow.get(first.id)

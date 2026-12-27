@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zephyr triage agent</title>
+<meta name="description" content="An agent that finds the right subsystem for a Zephyr RTOS issue and drafts a reply for a person to approve.">
+<style>
+:root { --bg:#f4f6f8; --card:#fff; --ink:#17212b; --soft:#556372; --line:#d8dfe6; --accent:#0b62b8; --fill:#dcebfa; --good:#17713f; --bad:#ab2b26; color-scheme:light dark }
+@media (prefers-color-scheme:dark) { :root { --bg:#10161c; --card:#19212a; --ink:#e7edf3; --soft:#a1afbd; --line:#303c48; --accent:#6db2f7; --fill:#1d3a56; --good:#67c88f; --bad:#f08a84 } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif }
+main { max-width:860px; margin:0 auto; padding:40px 20px 64px }
+h1 { font-size:30px; line-height:1.2; margin:0 0 10px }
+h2 { font-size:18px; margin:0 0 12px }
+p { margin:0 0 12px } a { color:var(--accent) }
+.soft { color:var(--soft); font-size:14px }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:18px }
+label { display:block; font-weight:600; margin-bottom:6px }
+input, textarea { width:100%; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:7px; padding:10px 12px }
+textarea { resize:vertical; min-height:240px }
+button { font:inherit; font-weight:600; border:1px solid var(--line); border-radius:7px; padding:9px 16px; background:var(--card); color:var(--ink); cursor:pointer }
+button.main { background:var(--accent); border-color:var(--accent); color:var(--card) }
+button:disabled { opacity:.55; cursor:default }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+.examples button { font-weight:400; font-size:14px; padding:6px 11px; text-align:left }
+.area { padding:10px 0; border-top:1px solid var(--line) } .area:first-of-type { border:0; padding-top:0 }
+.head { display:flex; justify-content:space-between; gap:12px; font-weight:600 }
+.bar { height:8px; border-radius:4px; background:var(--bg); margin:6px 0 } .bar i { display:block; height:100%; border-radius:4px; background:var(--accent) }
+ul { margin:0; padding-left:20px } li { margin-bottom:6px; overflow-wrap:anywhere }
+.message { margin-top:12px; font-weight:600 } .good { color:var(--good) } .bad { color:var(--bad) }
+[hidden] { display:none !important }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Zephyr triage agent</h1>
+<p>Give it the title of a Zephyr RTOS issue. It works out which subsystem the issue belongs to, finds similar fixed issues and docs, and drafts a reply. You decide what happens to it.</p>
+<p class="soft">On 194 real issues it had never seen, its first guess was right 60% of the time, and 74% within three guesses. <a href="https://github.com/DharmikGohil/zephyr-triage-agent">Code and evaluation</a></p>
+</header>
+
+<section>
+<form id="form">
+<label for="title">Issue title</label>
+<input id="title" required minlength="5" maxlength="300" autocomplete="off" value="drivers: can: mcan: wrong timing on nucleo_g474re">
+<div class="row"><button class="main" id="run">Triage this issue</button></div>
+</form>
+<p class="soft" style="margin:16px 0 0">Or try one of these:</p>
+<div class="row examples" id="examples"></div>
+<p class="message bad" id="error" role="alert" hidden></p>
+</section>
+
+<div id="result" hidden tabindex="-1">
+<section><h2>Where it belongs</h2><div id="areas"></div><p class="soft" style="margin:12px 0 0">The percentage is each area's share of the evidence, not a chance of being right.</p></section>
+<section><h2>What the agent found</h2><p id="missing" class="bad" hidden></p><p id="hardware"></p><h2>Similar fixed issues</h2><ul id="issues"></ul><h2 style="margin-top:18px">Documentation</h2><ul id="docs"></ul></section>
+<section>
+<h2>Drafted reply</h2>
+<label for="reply" class="soft">The agent has stopped here and waits for you. Change the text if you like.</label>
+<textarea id="reply" maxlength="10000"></textarea>
+<div class="row" id="actions"><button class="main" id="approve">Approve</button><button id="reject">Reject</button></div>
+<p class="message" id="done" role="status" hidden></p>
+<p class="soft" style="margin:12px 0 0">Nothing is ever posted to GitHub.</p>
+</section>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const EXAMPLES = ["Bluetooth: Mesh: provisioning fails on nrf52840dk", "it8xxx2_evb: spi flash test fails", "shell: tab completion crashes with nested commands", "net: tcp: connection hangs after retransmission"];
+let current = null;
+
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const plain = (label) => label.replace(/^(area|platform): /, "");
+function link(text, url) { const a = make("a", text); if (/^https:\/\//.test(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; } return a; }
+function say(id, text) { $(id).textContent = text; $(id).hidden = !text; }
+
+async function call(path, body) {
+  let response;
+  try { response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("The server could not be reached. Please try again."); }
+  const data = await response.json().catch(() => ({}));
+  if (response.ok) return data;
+  if (response.status === 401) throw new Error("This server needs a token, so the page cannot use it.");
+  throw new Error(typeof data.detail === "string" ? data.detail : data.error?.message ?? "That did not work. Please try again.");
+}
+
+function show(t) {
+  current = t;
+  $("areas").replaceChildren(...t.areas.map((a) => {
+    const box = make("div", "", "area"), head = make("div", "", "head"), bar = make("div", "", "bar"), fill = make("i");
+    const share = Math.round(a.confidence * 100) + "%";
+    fill.style.width = share;
+    head.append(make("span", plain(a.area)), make("span", share));
+    bar.append(fill);
+    box.append(head, bar, make("div", a.reasons.join(" · "), "soft"));
+    return box;
+  }));
+  if (!t.areas.length) $("areas").append(make("p", "Nothing in the title points to an area."));
+  say("missing", t.evidence.unavailable.length ? "Could not be searched: " + t.evidence.unavailable.join(", ") : "");
+  const named = t.evidence.hardware.map((h) => h.name + (h.labels.length ? " (" + h.labels.map(plain).join(", ") + ")" : ""));
+  $("hardware").textContent = named.length ? "Hardware named: " + named.join(", ") : "No known board, chip or driver is named.";
+  $("issues").replaceChildren(...t.evidence.similar_issues.slice(0, 5).map((s) => {
+    const li = make("li"); li.append(link("#" + s.number + " " + s.title, s.url));
+    if (s.number === t.duplicate_of) li.append(make("strong", " possible duplicate"));
+    return li;
+  }));
+  $("docs").replaceChildren(...t.evidence.docs.map((d) => { const li = make("li"); li.append(link(d.title, d.url)); return li; }));
+  $("reply").value = t.draft.body; $("reply").readOnly = false;
+  $("actions").hidden = false; say("done", "");
+  $("result").hidden = false; $("result").focus({ preventScroll: true });
+  $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if ($("run").disabled) return;
+  $("run").disabled = true; $("run").textContent = "Searching…"; say("error", "");
+  try { show(await call("/triages", { title: $("title").value.trim() })); }
+  catch (error) { say("error", error.message); }
+  $("run").disabled = false; $("run").textContent = "Triage this issue";
+});
+
+async function decide(action) {
+  const text = $("reply").value.trim();
+  if (action === "approve" && text !== current.draft.body.trim()) action = "edit";
+  $("approve").disabled = $("reject").disabled = true;
+  try {
+    const t = await call("/triages/" + current.id + "/review", { action, reviewer: "Demo visitor", edited_body: action === "edit" ? text : null });
+    $("actions").hidden = true; $("reply").readOnly = true;
+    $("done").className = "message good";
+    say("done", t.status === "rejected" ? "Rejected. The run is finished." : action === "edit" ? "Approved with your changes. The run is finished." : "Approved. The run is finished.");
+  } catch (error) { $("done").className = "message bad"; say("done", error.message); }
+  $("approve").disabled = $("reject").disabled = false;
+}
+$("approve").addEventListener("click", () => decide("approve"));
+$("reject").addEventListener("click", () => decide("reject"));
+$("examples").append(...EXAMPLES.map((text) => { const b = make("button", text); b.type = "button"; b.addEventListener("click", () => { $("title").value = text; $("form").requestSubmit(); }); return b; }));
+</script>
+</body>
+</html>

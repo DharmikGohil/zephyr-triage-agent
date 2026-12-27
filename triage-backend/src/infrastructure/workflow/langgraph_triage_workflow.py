@@ -4,6 +4,7 @@ gather -> classify -> check_duplicate -> draft -> review (waits for a person) ->
 """
 
 import asyncio
+from collections import deque
 from dataclasses import asdict, replace
 from typing import Any
 from uuid import uuid4
@@ -52,12 +53,16 @@ class LangGraphTriageWorkflow(ITriageWorkflow):
         classify: ClassifyIssueUseCase,
         draft: DraftReplyUseCase,
         checkpointer: BaseCheckpointSaver[Any],
+        keep_last: int | None = None,
     ) -> None:
         self._gather = gather
         self._classify = classify
         self._draft = draft
         self._graph = self._build(checkpointer)
         self._review_lock = asyncio.Lock()
+        self._checkpointer = checkpointer
+        self._keep_last = keep_last
+        self._started: deque[str] = deque()
 
     def _build(
         self, checkpointer: BaseCheckpointSaver[Any]
@@ -117,7 +122,17 @@ class LangGraphTriageWorkflow(ITriageWorkflow):
     async def start(self, issue: Issue) -> TriageDTO:
         triage_id = uuid4().hex
         await self._graph.ainvoke({"issue": issue}, self._config(triage_id))
-        return await self.get(triage_id)
+        triage = await self.get(triage_id)
+        await self._forget_old_runs(triage_id)
+        return triage
+
+    async def _forget_old_runs(self, newest: str) -> None:
+        """With `keep_last` set, deletes the oldest runs started since this process began."""
+        if self._keep_last is None:
+            return
+        self._started.append(newest)
+        while len(self._started) > self._keep_last:
+            await self._checkpointer.adelete_thread(self._started.popleft())
 
     async def get(self, triage_id: str) -> TriageDTO:
         snapshot = await self._graph.aget_state(self._config(triage_id))

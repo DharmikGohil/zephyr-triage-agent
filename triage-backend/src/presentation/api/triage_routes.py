@@ -10,13 +10,17 @@ from domain.interfaces.dtos.triage_dto import TriageDTO
 from domain.interfaces.services.tool_gateway import IToolGateway
 from domain.interfaces.services.triage_workflow import ITriageWorkflow
 from domain.use_cases.triage.review_triage_usecase import ReviewTriageUseCase
+from presentation.api.rate_limiter import RateLimiter
 from presentation.api.schemas import ReviewRequest, StartTriageRequest
 
 Credentials = Annotated[HTTPAuthorizationCredentials | None, Depends(HTTPBearer(auto_error=False))]
 
 
 def create_triage_router(
-    workflow: ITriageWorkflow, tools: IToolGateway, api_token: str
+    workflow: ITriageWorkflow,
+    tools: IToolGateway,
+    api_token: str,
+    demo_limit: RateLimiter | None = None,
 ) -> APIRouter:
     def require_token(credentials: Credentials) -> None:
         given = credentials.credentials if credentials else ""
@@ -28,6 +32,11 @@ def create_triage_router(
 
     @router.post("", status_code=201)
     async def start_triage(request: StartTriageRequest) -> TriageDTO:
+        if demo_limit is not None:
+            if request.issue_number is not None:
+                raise HTTPException(422, "The demo does not read live issues. Paste the title.")
+            if not demo_limit.allow():
+                raise HTTPException(429, "The demo is busy. Please try again in a minute.")
         if request.issue_number is not None:
             issue = await tools.get_issue(request.issue_number)
         else:
