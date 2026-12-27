@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: zephyr-triage-agent
+    runtime: docker
+    plan: free
+    rootDir: triage-backend
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: DOC_SEARCH_MODE
+        value: keyword

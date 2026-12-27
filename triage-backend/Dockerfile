@@ -21,7 +21,9 @@ USER appuser
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONPATH=/app/src \
-    APP_ENV=production
+    APP_ENV=production \
+    OMP_NUM_THREADS=1 \
+    MALLOC_ARENA_MAX=2
 
 EXPOSE 8000
 CMD ["sh", "-c", "exec uvicorn bootstrap.server:app --host 0.0.0.0 --port ${PORT:-8000}"]

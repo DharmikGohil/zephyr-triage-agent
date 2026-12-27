@@ -15,6 +15,7 @@ def demo(tmp_path_factory):
         _env_file=None,
         app_env="production",
         public_demo=True,
+        doc_search_mode="keyword",
         checkpoint_path=path,
         anthropic_api_key="must-not-be-used",
     )

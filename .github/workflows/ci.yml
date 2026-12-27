@@ -57,11 +57,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t triage triage-backend
-      - name: Start the public demo and triage one issue
+      - name: Run the public demo within 512 MB of memory
         run: |
-          docker run -d --name triage -e PUBLIC_DEMO=true -e PORT=9000 -p 9000:9000 triage
+          docker run -d --name triage --memory 512m --memory-swap 512m \
+            -e DOC_SEARCH_MODE=keyword -e PUBLIC_DEMO=true -e PORT=9000 -p 9000:9000 triage
           curl -fsS --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:9000/health
           curl -fsS http://127.0.0.1:9000/triages -H 'Content-Type: application/json' \
             -d '{"title": "can: wrong timing on nucleo_g474re"}' | grep -q '"area: CAN"'
+          for i in $(seq 28); do
+            curl -fsS -o /dev/null http://127.0.0.1:9000/triages -H 'Content-Type: application/json' \
+              -d "{\"title\": \"bluetooth: mesh: provisioning fails, try $i\"}"
+          done
+          docker stats --no-stream triage
+          test "$(docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}}' triage)" = "false 0"
       - if: failure()
         run: docker logs triage

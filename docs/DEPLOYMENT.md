@@ -1,13 +1,18 @@
 # Deployment
 
-The API image also serves the demo page at `/`. It runs on Railway as one service, with the MCP server inside the same process.
+The API image also serves the demo page at `/`, with the MCP server inside the same process.
 
-1. In Railway, create a service from this GitHub repository.
-2. In Settings, set **Root directory** to `triage-backend`. `railway.json` does the rest.
-3. In Variables, add `PUBLIC_DEMO` = `true`.
-4. In Settings, under Networking, generate a domain. `/health` answers `{"status":"ok"}`.
+## Render, free plan
 
-It needs about 700 MB of memory.
+`render.yaml` describes the service. To create it by hand instead: a web service from this repository's public URL, runtime Docker, root directory `triage-backend`, plan Free, health check path `/health`, and the variables `PUBLIC_DEMO=true` and `DOC_SEARCH_MODE=keyword`.
+
+- The free plan has 512 MB of memory. `DOC_SEARCH_MODE=keyword` leaves out the documentation vectors to fit. On the dev split, that changes the docs hit rate from 52% to 50%. Finding the area is not affected.
+- A free service sleeps after 15 minutes without visitors, and the next visitor waits while it starts.
+- CI runs this setup in a container limited to 512 MB.
+
+## Railway
+
+Set the root directory to `triage-backend`; `railway.json` does the rest. Add `PUBLIC_DEMO=true`. With the documentation vectors it needs about 700 MB of memory.
 
 ## What `PUBLIC_DEMO` changes
 

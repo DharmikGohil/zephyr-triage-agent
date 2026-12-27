@@ -8,6 +8,7 @@ from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from infrastructure.registry import InfrastructureConfig
+from infrastructure.search.hybrid_index import SearchMode
 
 PRODUCTION = "production"
 
@@ -20,6 +21,9 @@ class Settings(BaseSettings):
     checkpoint_path: Path = Path("var/triages.sqlite")
 
     api_token: str = ""
+
+    # "keyword" leaves out the documentation vectors and saves about 200 MB of memory.
+    doc_search_mode: SearchMode = SearchMode.HYBRID
 
     # A public demo: no sign-in, no paid model, no live GitHub calls, and a cap on use.
     public_demo: bool = False
@@ -45,6 +49,7 @@ class Settings(BaseSettings):
     def infrastructure(self) -> InfrastructureConfig:
         return InfrastructureConfig(
             data_dir=self.data_dir,
+            doc_search_mode=self.doc_search_mode,
             github_token=self.github_token,
             # Strangers must not be able to spend the owner's credit.
             anthropic_api_key="" if self.public_demo else self.anthropic_api_key,

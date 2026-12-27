@@ -9,7 +9,7 @@ import argparse
 import asyncio
 import json
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from bootstrap.container import build_classifier, build_mcp_server
@@ -29,7 +29,7 @@ TOLERANCE = 0.02  # about four issues of the test split
 async def evaluate(split: str, limit: int | None, *, use_model: bool) -> EvaluationReport:
     config = get_settings().infrastructure()
     if not use_model:
-        config = type(config)(data_dir=config.data_dir)
+        config = replace(config, anthropic_api_key="")
     registry = InfrastructureRegistry(config)
     if use_model and registry.language_model is None:
         sys.exit("--model needs ANTHROPIC_API_KEY.")

@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-import anthropic
 import httpx
 
 from domain.interfaces.repos.corpus_repo import ICorpusRepository
@@ -20,7 +19,6 @@ from infrastructure.repository.implementation.jsonl_corpus_repo_impl import Json
 from infrastructure.search.hybrid_index import SearchMode
 from infrastructure.search.knowledge_search import DocSearch, IssueSearch
 from infrastructure.services.github.github_issue_client import GithubIssueClient
-from infrastructure.services.llm.anthropic_language_model import AnthropicLanguageModel
 
 
 @dataclass(frozen=True)
@@ -29,6 +27,7 @@ class InfrastructureConfig:
     github_token: str = ""
     anthropic_api_key: str = ""
     anthropic_model: str = ""
+    doc_search_mode: SearchMode = SearchMode.HYBRID
 
 
 class InfrastructureRegistry:
@@ -47,7 +46,7 @@ class InfrastructureRegistry:
 
     @cached_property
     def doc_search(self) -> IDocSearch:
-        return DocSearch(self.corpus.doc_pages(), SearchMode.HYBRID)
+        return DocSearch(self.corpus.doc_pages(), self._config.doc_search_mode)
 
     @cached_property
     def ontology(self) -> IHardwareOntology:
@@ -61,5 +60,12 @@ class InfrastructureRegistry:
     def language_model(self) -> ILanguageModel | None:
         if not self._config.anthropic_api_key:
             return None
+        # Imported here because the SDK is slow to load and most runs have no model.
+        import anthropic  # noqa: PLC0415
+
+        from infrastructure.services.llm.anthropic_language_model import (  # noqa: PLC0415
+            AnthropicLanguageModel,
+        )
+
         client = anthropic.AsyncAnthropic(api_key=self._config.anthropic_api_key, timeout=60.0)
         return AnthropicLanguageModel(client, self._config.anthropic_model)
