@@ -1,0 +1,269 @@
+{
+ "title": "drivers: can: mcan: wrong timing on nucleo_g474re",
+ "words": [
+  {
+   "word": "driver",
+   "seen": 61,
+   "weight": 2.34
+  },
+  {
+   "word": "canbus",
+   "seen": 7,
+   "weight": 4.3
+  },
+  {
+   "word": "mcan",
+   "seen": 0,
+   "weight": 6.37
+  },
+  {
+   "word": "wrong",
+   "seen": 15,
+   "weight": 3.62
+  },
+  {
+   "word": "timing",
+   "seen": 2,
+   "weight": 5.27
+  },
+  {
+   "word": "nucleo_g474re",
+   "seen": 0,
+   "weight": 6.37
+  },
+  {
+   "word": "nucleo",
+   "seen": 4,
+   "weight": 4.77
+  },
+  {
+   "word": "g474re",
+   "seen": 0,
+   "weight": 6.37
+  }
+ ],
+ "calls": [
+  {
+   "tool": "search_issues",
+   "arguments": {
+    "query": "drivers: can: mcan: wrong timing on nucleo_g474re",
+    "limit": 30
+   },
+   "found": 30,
+   "of": "similar bugs"
+  },
+  {
+   "tool": "search_docs",
+   "arguments": {
+    "query": "drivers: can: mcan: wrong timing on nucleo_g474re",
+    "limit": 4
+   },
+   "found": 4,
+   "of": "documentation passages"
+  },
+  {
+   "tool": "lookup_hardware",
+   "arguments": {
+    "text": "drivers: can: mcan: wrong timing on nucleo_g474re"
+   },
+   "found": 1,
+   "of": "board"
+  }
+ ],
+ "search": {
+  "keyword": [
+   {
+    "number": 39541,
+    "title": "can: mcux_flexcan: wrong timing calculation",
+    "area": "area: CAN"
+   },
+   {
+    "number": 33978,
+    "title": "MCP2515 wrong BRP value",
+    "area": "area: CAN"
+   },
+   {
+    "number": 34375,
+    "title": "drivers: can: CAN configure fails when CONFIG_CAN_FD_MODE is enabled",
+    "area": "area: CAN"
+   },
+   {
+    "number": 37781,
+    "title": "nucleo_l496zg lpuart1 driver not working",
+    "area": "area: Clock control"
+   },
+   {
+    "number": 37691,
+    "title": "samples/subsys/canbus/isotp/sample.subsys.canbus.isotp fails to build on mimxrt1170_evk_cm7",
+    "area": "area: CAN"
+   }
+  ],
+  "vector": [
+   {
+    "number": 39541,
+    "title": "can: mcux_flexcan: wrong timing calculation",
+    "area": "area: CAN"
+   },
+   {
+    "number": 37691,
+    "title": "samples/subsys/canbus/isotp/sample.subsys.canbus.isotp fails to build on mimxrt1170_evk_cm7",
+    "area": "area: CAN"
+   },
+   {
+    "number": 33978,
+    "title": "MCP2515 wrong BRP value",
+    "area": "area: CAN"
+   },
+   {
+    "number": 34375,
+    "title": "drivers: can: CAN configure fails when CONFIG_CAN_FD_MODE is enabled",
+    "area": "area: CAN"
+   },
+   {
+    "number": 34862,
+    "title": "CAN ISO-TP implementation not using local work queue",
+    "area": "area: CAN"
+   }
+  ],
+  "merged": [
+   {
+    "number": 39541,
+    "title": "can: mcux_flexcan: wrong timing calculation",
+    "area": "area: CAN"
+   },
+   {
+    "number": 33978,
+    "title": "MCP2515 wrong BRP value",
+    "area": "area: CAN"
+   },
+   {
+    "number": 37691,
+    "title": "samples/subsys/canbus/isotp/sample.subsys.canbus.isotp fails to build on mimxrt1170_evk_cm7",
+    "area": "area: CAN"
+   },
+   {
+    "number": 34375,
+    "title": "drivers: can: CAN configure fails when CONFIG_CAN_FD_MODE is enabled",
+    "area": "area: CAN"
+   },
+   {
+    "number": 38930,
+    "title": "Low Power mode not functional on nucleo_l073rz",
+    "area": "area: Boards/SoCs"
+   }
+  ]
+ },
+ "hardware": {
+  "name": "nucleo_g474re",
+  "kind": "Board",
+  "socs": [
+   "stm32g474xx"
+  ],
+  "labels": [
+   "platform: STM32"
+  ]
+ },
+ "votes": [
+  {
+   "area": "area: CAN",
+   "votes": 0.2956,
+   "words": 0.1888,
+   "driver": 0.0
+  },
+  {
+   "area": "area: Precision Timing",
+   "votes": 0.0,
+   "words": 0.1099,
+   "driver": 0.0
+  },
+  {
+   "area": "area: Sensors",
+   "votes": 0.0649,
+   "words": 0.0,
+   "driver": 0.0
+  },
+  {
+   "area": "area: Clock control",
+   "votes": 0.0627,
+   "words": 0.0,
+   "driver": 0.0
+  },
+  {
+   "area": "area: Logging",
+   "votes": 0.0468,
+   "words": 0.0,
+   "driver": 0.0
+  }
+ ],
+ "duplicate": {
+  "number": 39541,
+  "title": "can: mcux_flexcan: wrong timing calculation",
+  "score": 0.2226,
+  "threshold": 0.6
+ },
+ "draft": {
+  "body": "Thanks for the report.\nThis looks like it belongs to `area: CAN`.\n\nEarlier issues that may help:\n- #39541: can: mcux_flexcan: wrong timing calculation\n- #33978: MCP2515 wrong BRP value\n- #37691: samples/subsys/canbus/isotp/sample.subsys.canbus.isotp fails to build on mimxrt1170_evk_cm7\n\nRelated documentation:\n- CAN Controller: Setting the bitrate: https://docs.zephyrproject.org/latest/hardware/peripherals/can/controller.html\n- CAN Shell: Configuration: https://docs.zephyrproject.org/latest/hardware/peripherals/can/shell.html",
+  "problems": [],
+  "invented": "This is the same bug as #99999, please ask @maintainer.",
+  "caught": [
+   "issue #99999",
+   "mention @maintainer"
+  ]
+ },
+ "code": {
+  "words": {
+   "file": "triage-backend/src/domain/services/text.py",
+   "start": 15,
+   "end": 25,
+   "code": "def tokenize(text: str) -> list[str]:\n    \"\"\"Lower-case words. `spi_nrfx_spim` yields itself and its parts; plurals lose their s.\"\"\"\n    tokens: list[str] = []\n    for word in WORD.findall(CAN_BUS.sub(\"canbus\", text).lower()):\n        parts = word.split(\"_\")\n        for token in [word, *parts] if len(parts) > 1 else parts:\n            if token in STOP_WORDS or len(token) < 2:\n                continue\n            plural = len(token) > 3 and token.endswith(\"s\") and not token.endswith((\"ss\", \"us\"))\n            tokens.append(token[:-1] if plural else token)\n    return tokens"
+  },
+  "gather": {
+   "file": "triage-backend/src/domain/use_cases/triage/gather_evidence_usecase.py",
+   "start": 20,
+   "end": 37,
+   "code": "async def execute(self, issue: Issue) -> Evidence:\n    text = issue.text[:MAX_QUERY_CHARACTERS]\n    failed: list[str] = []\n\n    async def attempt[T](name: str, call: Awaitable[list[T]]) -> tuple[T, ...]:\n        try:\n            return tuple(await call)\n        except (ToolUnavailableError, ToolRejectedError):\n            failed.append(name)\n            return ()\n\n    # Issues are matched on the title: the corpus has titles only, and logs add noise.\n    similar, docs, hardware = await asyncio.gather(\n        attempt(\"similar issues\", self._tools.search_issues(issue.title, ISSUE_LIMIT)),\n        attempt(\"documentation\", self._tools.search_docs(issue.title, DOC_LIMIT)),\n        attempt(\"hardware\", self._tools.lookup_hardware(text)),\n    )\n    return Evidence(similar, docs, hardware, tuple(sorted(failed)))"
+  },
+  "search": {
+   "file": "triage-backend/src/infrastructure/search/hybrid_index.py",
+   "start": 27,
+   "end": 33,
+   "code": "def search(self, query: str, limit: int) -> list[int]:\n    scores: defaultdict[int, float] = defaultdict(float)\n    for index in (self._keyword, self._vector):\n        if index is not None:\n            for rank, position in enumerate(index.search(query, max(limit, POOL))):\n                scores[position] += 1 / (RANK_OFFSET + rank)\n    return sorted(scores, key=lambda p: (-scores[p], p))[:limit]"
+  },
+  "hardware": {
+   "file": "triage-backend/src/infrastructure/ontology/rdf_hardware_ontology.py",
+   "start": 21,
+   "end": 33,
+   "code": "FACTS = prepareQuery(\n    PREFIXES\n    + \"\"\"\nSELECT ?vendorName ?socName ?label WHERE {\n  ?x rdfs:label ?name ; a ?kind .\n  OPTIONAL { ?x z:hasSoc ?soc . ?soc rdfs:label ?socName }\n  OPTIONAL { ?x z:areaLabel/rdfs:label ?area }\n  OPTIONAL { ?x z:hasSoc?/z:madeBy/rdfs:label ?vendorName }\n  # A board's platform is its chip's: an Arduino board with an nRF chip is labelled nRF.\n  OPTIONAL { ?x z:hasSoc?/z:platformLabel/rdfs:label ?platform }\n  BIND(COALESCE(?area, ?platform) AS ?label)\n}\"\"\"\n)"
+  },
+  "vote": {
+   "file": "triage-backend/src/domain/services/area_ranker.py",
+   "start": 87,
+   "end": 102,
+   "code": "def _add_votes(\n    self, evidence: Evidence, scores: dict[str, float], reasons: dict[str, list[str]]\n) -> None:\n    nearest = evidence.similar_issues[: self._weights.neighbours]\n    total = sum(s.score for s in nearest)\n    if not total:\n        return\n    voters: defaultdict[str, list[int]] = defaultdict(list)\n    for similar in nearest:\n        for position, area in enumerate(similar.areas):\n            # An issue's first area is the one most of its fix touched.\n            scores[area] += self._weights.votes * similar.score / total / (1 + position)\n            voters[area].append(similar.number)\n    for area, numbers in voters.items():\n        listed = \", \".join(f\"#{n}\" for n in numbers[:3])\n        reasons[area].append(f\"{len(numbers)} similar fixed issue(s): {listed}\")"
+  },
+  "duplicate": {
+   "file": "triage-backend/src/domain/services/duplicate_policy.py",
+   "start": 7,
+   "end": 12,
+   "code": "DUPLICATE_THRESHOLD = 0.6\n\n\ndef find_duplicate(similar: tuple[SimilarIssue, ...]) -> SimilarIssue | None:\n    closest = max(similar, key=lambda s: s.score, default=None)\n    return closest if closest and closest.score >= DUPLICATE_THRESHOLD else None"
+  },
+  "draft": {
+   "file": "triage-backend/src/domain/use_cases/triage/draft_reply_usecase.py",
+   "start": 17,
+   "end": 37,
+   "code": "async def execute(\n    self,\n    issue: Issue,\n    evidence: Evidence,\n    areas: tuple[AreaSuggestion, ...],\n    duplicate: SimilarIssue | None,\n) -> Draft:\n    fallback = Draft(write_reply(areas, evidence, duplicate), \"template\")\n    if self._model is None:\n        return fallback\n    area = areas[0].area if areas else None\n    try:\n        answer = await self._model.complete_json(\n            DRAFT_SYSTEM, draft_message(issue, evidence, area, duplicate), DRAFT_SCHEMA\n        )\n    except LanguageModelError:\n        return fallback\n    reply = str(answer.get(\"reply\", \"\")).strip()\n    if not reply or unsupported_claims(reply, issue, evidence):\n        return fallback\n    return Draft(reply, self._model.name)"
+  },
+  "review": {
+   "file": "triage-backend/src/infrastructure/workflow/langgraph_triage_workflow.py",
+   "start": 105,
+   "end": 120,
+   "code": "async def _review_node(self, state: TriageState) -> TriageState:\n    # interrupt() saves the run and stops. On resume this node starts again from its first\n    # line, so nothing with a side effect may stand above it.\n    decision: ReviewDecision = interrupt(\"A person must approve, edit or reject this reply.\")\n    if decision.action is ReviewAction.REJECT:\n        return {\"decision\": decision, \"status\": TriageStatus.REJECTED}\n    update: TriageState = {\"decision\": decision, \"status\": TriageStatus.APPROVED}\n    if decision.action is ReviewAction.EDIT and decision.edited_body:\n        update[\"draft\"] = Draft(decision.edited_body, decision.reviewer)\n    if decision.corrected_area:\n        chosen = AreaSuggestion(\n            decision.corrected_area, 1.0, (f\"chosen by {decision.reviewer}\",)\n        )\n        rest = tuple(a for a in state[\"areas\"] if a.area != decision.corrected_area)\n        update[\"areas\"] = (chosen, *(replace(a, confidence=0.0) for a in rest))\n    return update"
+  },
+  "retry": {
+   "file": "triage-backend/src/infrastructure/services/tools/retry.py",
+   "start": 30,
+   "end": 47,
+   "code": "async def with_retries[T](\n    tool: str,\n    call: Callable[[], Awaitable[T]],\n    policy: RetryPolicy,\n    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,\n) -> T:\n    \"\"\"Retries RetryableError only. Any other error is an answer, and goes straight up.\"\"\"\n    for attempt in range(1, policy.attempts + 1):\n        try:\n            return await call()\n        except RetryableError as failure:\n            too_long = (failure.retry_after or 0.0) > policy.max_wait\n            if attempt == policy.attempts or too_long:\n                raise ToolUnavailableError(tool, failure.reason) from failure\n            wait = policy.wait_before(attempt, failure.retry_after)\n            logger.warning(\"%s failed (%s), retry %d in %.1fs\", tool, failure.reason, attempt, wait)\n            await sleep(wait)\n    raise ToolUnavailableError(tool, \"no attempts were allowed\")"
+  }
+ }
+}

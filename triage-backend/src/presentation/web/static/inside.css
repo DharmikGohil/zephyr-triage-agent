@@ -1,0 +1,64 @@
+.nav .brand:hover { text-decoration: none }
+.board .intro > .case { max-width: 100%; margin-top: 22px; display: inline-block; padding: 12px 18px; background: #fff; color: var(--ink); font-weight: 500; font-size: 19px; border-radius: 4px; overflow-wrap: anywhere }
+.board .intro { padding-bottom: 40px }
+
+/* Plan of the system */
+.tour { background: var(--mask-deep); border-radius: 6px; padding: 34px 40px 40px }
+.scroller { overflow-x: auto; scrollbar-width: thin } #plan { display: block; width: 100%; min-width: 820px; height: auto }
+#plan text { font: 500 16px Barlow, sans-serif; fill: var(--print); text-anchor: middle; dominant-baseline: central } #plan .title { text-anchor: start; font-size: 15px; fill: var(--print-soft) }
+#plan rect { fill: var(--mask); stroke: var(--mask-line); stroke-width: 1.5; transition: fill .3s } #plan .frame { fill: none; stroke-dasharray: 5 5 }
+#plan .store { fill: var(--mask-deep) }
+#plan .done rect { stroke: var(--gold) } #plan .on rect { fill: var(--gold); stroke: var(--gold) } #plan .on text { fill: #2a1d00; font-weight: 600 }
+#plan path { fill: none; stroke: var(--mask-line); stroke-width: 2.5; transition: stroke .3s } #plan path.done { stroke: #a98a3f } #plan path.on { stroke: var(--gold); stroke-width: 4 }
+#plan .pulse { fill: #fff; stroke: var(--gold); stroke-width: 3 }
+.player { display: flex; align-items: stretch; gap: 14px; margin: 26px 0 34px } #play { flex: none; min-width: 150px }
+#steps { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px }
+#steps button { position: relative; width: 100%; height: 100%; padding: 0 8px; font-size: 15px; font-weight: 500; color: var(--print); background: var(--mask); border-radius: 0; overflow: hidden }
+#steps button:hover { background: #17518f } #steps [aria-current] { box-shadow: inset 0 -4px 0 var(--gold); font-weight: 600 }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; min-height: 500px }
+.story h2 { font-size: 34px } .story > p { margin-top: 10px; color: var(--print-soft); max-width: 54ch } .viz { margin-top: 26px }
+.code { margin: 0; background: #08264b; border-radius: 4px; display: flex; flex-direction: column; min-width: 0; align-self: start; max-width: 100% }
+.code figcaption { padding: 12px 18px; border-bottom: 1px solid #1d4a80; font-size: 15px; overflow-wrap: anywhere }
+pre { margin: 0; padding: 16px 18px 20px; overflow: auto; max-height: 520px; font: 14px/1.6 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace }
+.k { color: #f0bf4c } .s { color: #a9d8b8 } .c { color: #8facca } .n { color: #f7b79a }
+
+/* What each step shows */
+.words { display: grid; gap: 7px } .words li { display: grid; grid-template-columns: 130px 1fr 150px; gap: 14px; align-items: center } .words b { overflow-wrap: anywhere; font-weight: 600 }
+.track { height: 12px; background: var(--mask) } .fill { height: 100%; background: var(--gold); transform-origin: left } .fill.blue2 { background: var(--wire) }
+.words span, .calls span { font-size: 15px; color: var(--print-soft) }
+.calls { display: grid; gap: 12px } .calls li { background: var(--mask); padding: 14px 18px } .calls code { display: block; margin: 5px 0; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--print-soft); overflow-wrap: anywhere } .calls .got { color: var(--gold); font-weight: 600 }
+.lists { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px } .lists h3 { font-size: 15px; font-weight: 500; color: var(--print-soft); margin-bottom: 8px }
+.lists li { padding: 8px 10px; margin-bottom: 5px; background: var(--mask); font-size: 15px; line-height: 1.3 } .lists li b { display: block; font-weight: 600 } .lists .both li { background: var(--gold); color: #2a1d00 }
+.facts3 { display: grid; gap: 34px } .facts3 li { position: relative; background: var(--mask); padding: 14px 18px } .facts3 b { display: block; font-size: 20px; font-weight: 600 } .facts3 span { color: var(--print-soft) }
+.facts3 li + li::before { content: attr(data-link); position: absolute; left: 18px; top: -30px; padding-left: 14px; border-left: 3px solid var(--gold); color: var(--gold); font-size: 15px }
+.tally { display: grid; gap: 14px } .tally div.row { display: grid; grid-template-columns: 140px 1fr 44px; gap: 12px; align-items: center } .tally .track { display: flex; height: 26px } .tally .fill { flex: none } .tally b { text-align: right; font-weight: 600 }
+.hint { margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; color: var(--print-soft) } .hint i { display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px }
+.meter { position: relative; height: 34px; background: var(--mask); margin: 40px 0 12px } .meter .fill { width: 0 } .meter i { position: absolute; top: -12px; bottom: -6px; width: 3px; background: #fff } .meter i span { position: absolute; top: -24px; left: -40px; width: 160px; font-style: normal; font-size: 15px }
+.check { padding: 14px 18px; background: var(--mask); border-left: 5px solid #5fbf8f; margin-bottom: 14px } .check.bad { border-color: #ef8c7f } .check b { display: block; font-weight: 600; margin-bottom: 4px }
+.ends { display: grid; gap: 10px } .ends li { background: var(--mask); padding: 14px 18px } .ends b { font-weight: 600 }
+
+/* Light sections */
+.part { padding: 72px 0; border-bottom: 1px solid var(--rule) } .part:last-child { border: 0 } .part h2 + p { margin-top: 12px } .small { margin-top: 18px; font-size: 15px; color: var(--ink-soft) }
+.fail, .layers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px }
+.choices { display: grid; gap: 8px; margin-top: 24px; justify-items: start } .choices [aria-pressed=true] { background: var(--mask); color: #fff; box-shadow: none }
+.attempts { min-height: 340px; padding-left: 26px; border-left: 3px solid var(--rule); display: grid; gap: 12px; align-content: start }
+.attempts li { position: relative; padding: 13px 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--rule) } .attempts li::before { content: ""; position: absolute; left: -36px; top: 18px; width: 9px; height: 9px; border: 4px solid var(--mask); border-radius: 50%; background: var(--page) }
+.attempts .wait { background: none; box-shadow: none; padding: 2px 18px; color: var(--ink-soft) } .attempts .wait::before { display: none } .attempts .ok { background: #1a6a45; color: #fff; box-shadow: none } .attempts .stop { background: #a3312a; color: #fff; box-shadow: none } .attempts b { font-weight: 600 }
+.proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 36px } .proof li { padding: 0 24px 0 0; border-top: 4px solid var(--gold-deep) ; position: relative } .proof li::before { content: ""; position: absolute; top: -11px; left: 0; width: 10px; height: 10px; border: 4px solid var(--gold-deep); border-radius: 50%; background: var(--page) }
+.proof h3 { margin-top: 20px; font: 600 22px var(--head) } .proof p { margin: 4px 0 12px; color: var(--ink-soft) } samp { font: 500 16px/1.4 Barlow, sans-serif; overflow-wrap: anywhere } .proof .end { font: 600 40px/1 var(--head); color: var(--mask) }
+.funnel { margin-top: 52px; display: grid; gap: 8px } .funnel div { display: flex; align-items: center; gap: 16px } .funnel i { height: 34px; background: var(--mask); flex: none } .funnel b { font-weight: 600 } .funnel .split { gap: 0 } .funnel .split i + i { margin-left: 3px } .funnel .t { background: var(--gold-deep) } .funnel .v { background: #7a93b3 } .funnel .split span { margin-left: 16px }
+.rings { margin-top: 28px } .rings div { padding: 0 16px 16px; background: #dfe8f1; border-radius: 4px } .rings div div { background: #c3d5e7 } .rings div div div { background: #96b6d6 } .rings div div div div { background: var(--mask) }
+.rings button { width: 100%; background: none; text-align: left; padding: 0; color: var(--ink) } .rings div div div div button { color: #fff; min-height: 78px } .rings [aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px }
+.layer h3 { font: 600 26px var(--head) } .layer > p { margin: 8px 0 18px } .layer li { padding: 11px 0; border-top: 1px solid var(--rule) } .layer li a { font-weight: 600; overflow-wrap: anywhere } .layer li span:not(.sr) { display: block; color: var(--ink-soft) }
+.measured { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 30px } .measured p { margin: 6px 0 20px; color: var(--ink-soft) } .bars { display: grid; gap: 10px } .bars div { display: grid; grid-template-columns: 170px 1fr 58px; gap: 12px; align-items: center } .bars i { height: 22px; background: #7a93b3 } .bars .best i { background: var(--mask) } .bars b { font-weight: 600; text-align: right }
+.made { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin-top: 36px; counter-reset: m } .made li { counter-increment: m } .made h3 { font: 600 22px/1.2 var(--head) } .made h3::before { content: counter(m) ". " } .made p { margin-top: 6px; color: var(--ink-soft) }
+.more { margin-top: 40px } .cta { display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; margin-top: 24px; border-radius: 4px; font-weight: 600; text-decoration: none } .cta:hover { background: var(--mask-deep) }
+
+@media (max-width: 860px) {
+  .tour { width: 100%; border-radius: 0; padding: 26px 18px 36px } .player { flex-direction: column } #play { min-height: 52px } #steps { grid-template-columns: repeat(4, 1fr) } #steps button { min-height: 46px; padding: 0 4px }
+  .stage, .fail, .layers, .measured { grid-template-columns: minmax(0, 1fr); gap: 36px } .stage { min-height: 0 } .part { padding: 52px 0 }
+  .lists { grid-template-columns: 1fr } .words li { grid-template-columns: 112px 1fr } .words li span { display: none } .tally div.row { grid-template-columns: 104px 1fr 40px }
+  .proof, .made { grid-template-columns: 1fr; gap: 30px } .proof li { border-top: 0; border-left: 4px solid var(--gold-deep); padding: 0 0 0 22px } .proof li::before { top: 4px; left: -11px } .proof h3 { margin-top: 0 }
+  .funnel div { flex-direction: column; align-items: flex-start; gap: 4px } .funnel .split { flex-direction: row; flex-wrap: wrap } .funnel .split span { margin: 4px 0 0; width: 100% } .bars div { grid-template-columns: 118px 1fr 54px }
+}

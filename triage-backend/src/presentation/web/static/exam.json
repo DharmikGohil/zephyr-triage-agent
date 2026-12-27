@@ -1,0 +1,2415 @@
+[
+ {
+  "number": 47921,
+  "title": "tests: pin_get_config failed on it8xxx2_evb",
+  "truth": [
+   "area: GPIO",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: GPIO"
+  ]
+ },
+ {
+  "number": 47929,
+  "title": "tests: arch: arm: arm_thread_swap: arch.arm.swap.common.no_optimizations - Data Access Violation - MPU Fault",
+  "truth": [
+   "area: Testsuite"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Boards/SoCs",
+   "area: ARM"
+  ]
+ },
+ {
+  "number": 47930,
+  "title": "tests: arch: arm: arm_interrupt: arch.interrupt.no_optimizations - Data Access Violation - MPU Fault",
+  "truth": [
+   "area: Testsuite"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: ARM",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 47987,
+  "title": "test: samples/boards/mec15xxevb_assy6853/power_management failed after commit 5f60164a0fc",
+  "truth": [
+   "area: Samples"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Power Management"
+  ]
+ },
+ {
+  "number": 48047,
+  "title": "Reference to obsolete files in cmake package docs",
+  "truth": [
+   "area: Build System"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Sensors",
+   "area: File System"
+  ]
+ },
+ {
+  "number": 48056,
+  "title": "Possible null pointer dereference after k_mutex_lock times out",
+  "truth": [
+   "area: Kernel"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Time Aware GPIO",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 48071,
+  "title": "mec15xxevb_assy6853: test_i2c_pca95xx failed",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: I2C",
+   "area: Kernel",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 48115,
+  "title": "tests: subsys: dfu: mcuboot_multi: dfu.mcuboot.multiimage hangs at first test case - test_request_upgrade_multi",
+  "truth": [
+   "area: DFU",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: DFU",
+   "area: Tests",
+   "area: MCUBoot"
+  ]
+ },
+ {
+  "number": 48198,
+  "title": "NPCX Tachometer driver compiled despite status = \"disabled\"",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: ARC",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 48306,
+  "title": "Lwm2m_client sample broken on native_posix target",
+  "truth": [
+   "area: LwM2M",
+   "area: Samples"
+  ],
+  "guesses": [
+   "area: LwM2M",
+   "area: native port",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 48321,
+  "title": "twister: bug in platform names verification",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Xen Platform",
+   "area: Samples"
+  ]
+ },
+ {
+  "number": 48367,
+  "title": "Wrong clock assigned",
+  "truth": [
+   "area: Clock control"
+  ],
+  "guesses": [
+   "area: Clock control",
+   "area: Clock Monitor",
+   "area: Clocks"
+  ]
+ },
+ {
+  "number": 48380,
+  "title": "shell: Mixing mandatory arguments w/ SHELL_OPT_ARG_RAW causes crash",
+  "truth": [
+   "area: Shell"
+  ],
+  "guesses": [
+   "area: Shell",
+   "area: Networking",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 48416,
+  "title": "samples: samples/subsys/tracing is broken for UART tracing",
+  "truth": [
+   "area: tracing",
+   "area: Samples"
+  ],
+  "guesses": [
+   "area: tracing",
+   "area: Samples",
+   "area: Tracing"
+  ]
+ },
+ {
+  "number": 48459,
+  "title": "bluetooth: host: Dangling pointer in le_adv_recv",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 48470,
+  "title": "Inconsistent return value of uart_mux_fifo_fill when called inside/outside of an ISR",
+  "truth": [
+   "area: Console"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: UART",
+   "area: Modem Drivers"
+  ]
+ },
+ {
+  "number": 48516,
+  "title": "flash: sam: Build error for sam4s_xplained",
+  "truth": [
+   "area: Flash",
+   "area: Devicetree Binding"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: West",
+   "area: Ethernet"
+  ]
+ },
+ {
+  "number": 48520,
+  "title": "clang-format: #include reorder due to default: SortIncludesOptions != SI_Never",
+  "truth": [
+   "area: Linters"
+  ],
+  "guesses": [
+   "area: Linters",
+   "area: Boards/SoCs",
+   "area: Modem Drivers"
+  ]
+ },
+ {
+  "number": 48585,
+  "title": "net: l2: ieee802154: decouple l2/l3 layers",
+  "truth": [
+   "area: IEEE 802.15.4",
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: IEEE 802.15.4",
+   "area: Sockets"
+  ]
+ },
+ {
+  "number": 48642,
+  "title": "nucleo_l011k4 does not build",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Build Dashboard",
+   "area: West"
+  ]
+ },
+ {
+  "number": 48715,
+  "title": "Enabling NET_L2_IEEE802154 and IEEE802154_RAW_MODE together breaks the build",
+  "truth": [
+   "area: IEEE 802.15.4"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: IEEE 802.15.4",
+   "area: Ethernet"
+  ]
+ },
+ {
+  "number": 48718,
+  "title": "Completely disabling IP support leads to a build error when enabling IEEE 802.15.4 L2 support",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: IEEE 802.15.4",
+   "area: Mbed TLS"
+  ]
+ },
+ {
+  "number": 48722,
+  "title": "flash_map: pointer dereferencing causes build to fail",
+  "truth": [
+   "area: Storage"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: Samples",
+   "area: hash utils"
+  ]
+ },
+ {
+  "number": 48813,
+  "title": "Bluetooth: bt_conn_disconnect randomly gives error \"bt_conn: not connected!\"",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Controller"
+  ]
+ },
+ {
+  "number": 48880,
+  "title": "BLE notifications on custom service not working anymore: <wrn> bt_gatt: Device is not subscribed to characteristic",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Device Model",
+   "area: Bluetooth Host"
+  ]
+ },
+ {
+  "number": 48897,
+  "title": "twister --sub-test never works",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Samples",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 48950,
+  "title": "cmake: string quotes are removed from extra_kconfig_options.conf",
+  "truth": [
+   "area: Build System"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Linters",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 48953,
+  "title": "'intel,sha' is missing binding and usage",
+  "truth": [
+   "area: Devicetree Binding",
+   "area: Crypto / RNG"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Memory Management",
+   "area: X86"
+  ]
+ },
+ {
+  "number": 48960,
+  "title": "coap_packet_parse() should return different values based on error type",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Kernel",
+   "area: Sensors"
+  ]
+ },
+ {
+  "number": 49036,
+  "title": "soc: telink_b91: ROM region section overlap",
+  "truth": [
+   "area: Boards/SoCs",
+   "area: Build System",
+   "area: RISCV",
+   "area: Architectures"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Board/SoC configuration",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 49044,
+  "title": "doc: boards: litex_vexrisc: update with common environment variables and arty-a7-100t support",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Build System",
+   "area: Board/SoC configuration"
+  ]
+ },
+ {
+  "number": 49057,
+  "title": "USB Mass Storage Sample crashes due to overflow of Mass Storage Stack",
+  "truth": [
+   "area: USB"
+  ],
+  "guesses": [
+   "area: USB",
+   "area: USB-C",
+   "area: Key-Value Storage Systems"
+  ]
+ },
+ {
+  "number": 49086,
+  "title": "twister: frdm_k64f: twister process blocks after the flash error occurs",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Networking",
+   "area: Flash"
+  ]
+ },
+ {
+  "number": 49112,
+  "title": "lack of support for lpsram cache",
+  "truth": [
+   "area: Xtensa",
+   "area: Architectures"
+  ],
+  "guesses": [
+   "area: Cache",
+   "area: Bluetooth",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 49116,
+  "title": "cmake cached BOARD_DIR variable does not get overwritten",
+  "truth": [
+   "area: Build System"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Boards/SoCs",
+   "area: Board/SoC configuration"
+  ]
+ },
+ {
+  "number": 49164,
+  "title": "samples/arch/smp/pi/sample.smp.pi fails on a number esp32 platforms",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Xen Platform",
+   "area: Samples",
+   "area: SPARC"
+  ]
+ },
+ {
+  "number": 49177,
+  "title": "usb: sam0: device driver is leaking memory when interface is reset",
+  "truth": [
+   "area: USB"
+  ],
+  "guesses": [
+   "area: USB",
+   "area: native port",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 49200,
+  "title": "Intel CAVS: Failure in tests/kernel/interrupt",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: X86"
+  ]
+ },
+ {
+  "number": 49203,
+  "title": "Intel CAVS15: Failure in tests/boards/intel_adsp/hda,hda_log",
+  "truth": [
+   "area: DMA"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Memory Management"
+  ]
+ },
+ {
+  "number": 49439,
+  "title": "test-ci: lpcxpresso54114_m4: libraries.devicetree.devices.requires test failure",
+  "truth": [
+   "area: Devicetree",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Devicetree Binding",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 49442,
+  "title": "Intel CAVS25: Failure in tests/kernel/smp",
+  "truth": [
+   "area: Kernel",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Memory Management"
+  ]
+ },
+ {
+  "number": 49462,
+  "title": "tests: tests/kernel/fatal/exception/ test case fail",
+  "truth": [
+   "area: Kernel",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Device Model"
+  ]
+ },
+ {
+  "number": 49498,
+  "title": "net: lib: coap: update method_from_code() to report success/failure",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: LwM2M",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 49587,
+  "title": "cross-compile toolchain variant doesn't working properly with multilib toolchain",
+  "truth": [
+   "area: Toolchains",
+   "area: Build System"
+  ],
+  "guesses": [
+   "area: Toolchains",
+   "area: TriCore",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 49590,
+  "title": "devicetree parsing does not error out on duplicate node names",
+  "truth": [
+   "area: Devicetree"
+  ],
+  "guesses": [
+   "area: Devicetree",
+   "area: GPIO",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 49599,
+  "title": "Bluetooth: Host: Unable to pair zephyr bluetooth peripheral with Secure connection and static passkey",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Controller"
+  ]
+ },
+ {
+  "number": 49605,
+  "title": "it8xxx2_evb: tests/kernel/timer/timer_api test failed after commit cb041d06",
+  "truth": [
+   "area: Kernel",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 49611,
+  "title": "ehl_crb: Failed to run timer testcases",
+  "truth": [
+   "area: Timer"
+  ],
+  "guesses": [
+   "area: Timer",
+   "area: Kernel",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 49711,
+  "title": "tests/arch/common/timing/arch.common.timing.smp fails for CAVS15, 18",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Precision Timing"
+  ]
+ },
+ {
+  "number": 49714,
+  "title": "tests: tests/drivers/gpio/gpio_api_1pin failed on mec172xevb_assy6906 in daily test",
+  "truth": [
+   "area: GPIO",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Time Aware GPIO",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 49763,
+  "title": "nucleo_f767zi: sample.net.gptp build fails",
+  "truth": [
+   "area: Ethernet"
+  ],
+  "guesses": [
+   "area: Samples",
+   "area: Networking",
+   "area: Ethernet"
+  ]
+ },
+ {
+  "number": 49766,
+  "title": "Document downstream module configuration recommendations",
+  "truth": [
+   "area: Build System",
+   "area: Documentation"
+  ],
+  "guesses": [
+   "area: Board/SoC configuration",
+   "area: Storage",
+   "area: Boards/SoCs"
+  ]
+ },
+ {
+  "number": 49790,
+  "title": "Intel CAVS25: Failure in tests/boards/intel_adsp/smoke sporadically",
+  "truth": [
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Memory Management"
+  ]
+ },
+ {
+  "number": 49803,
+  "title": "I/O APIC Driver in Zephyr makes incorrect register access.",
+  "truth": [
+   "area: Interrupt Controller",
+   "area: X86"
+  ],
+  "guesses": [
+   "area: Disk Access",
+   "area: Networking",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 49821,
+  "title": "USB DFU implementation does not work with WinUSB because of missing device reset API",
+  "truth": [
+   "area: USB"
+  ],
+  "guesses": [
+   "area: USB",
+   "area: DFU",
+   "area: USB-C"
+  ]
+ },
+ {
+  "number": 49825,
+  "title": "net: ip: tcp: use zu format specifier for size_t",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: LwM2M",
+   "area: Ethernet"
+  ]
+ },
+ {
+  "number": 49876,
+  "title": "drivers: can: twai: driver fails initialization",
+  "truth": [
+   "area: Devicetree Binding",
+   "area: Clock control"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Disk Access",
+   "area: West"
+  ]
+ },
+ {
+  "number": 49903,
+  "title": "riscv: Enabling IRQ vector table makes Zephyr unbootable",
+  "truth": [
+   "area: RISCV",
+   "area: Architectures"
+  ],
+  "guesses": [
+   "area: RISCV",
+   "area: Networking",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 49916,
+  "title": "renesas smartbond family Kconfig visible to non-renesas devices",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Device Model",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 49953,
+  "title": "stm32 gpio_basic_api test fail with CONFIG_ZTEST_NEW_API",
+  "truth": [
+   "area: GPIO",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Tests",
+   "area: Benchmarks"
+  ]
+ },
+ {
+  "number": 49960,
+  "title": "LoRaWAN Code won't linking when config with CN470 region",
+  "truth": [
+   "area: LoRa"
+  ],
+  "guesses": [
+   "area: LoRa",
+   "area: Networking",
+   "area: Samples"
+  ]
+ },
+ {
+  "number": 50032,
+  "title": "tests: subsys: shell: shell.core and drivers.can.shell fails at shell_setup",
+  "truth": [
+   "area: Base OS"
+  ],
+  "guesses": [
+   "area: Shell",
+   "area: Logging",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 50106,
+  "title": "ram_report stopped working with zephyr-sdk 0.15",
+  "truth": [
+   "area: Toolchains",
+   "area: Build System"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Battery Backed RAM (bbram)",
+   "area: IEEE 802.15.4"
+  ]
+ },
+ {
+  "number": 50107,
+  "title": "subsys: pm: device_runtime.c: compile error",
+  "truth": [
+   "area: tracing"
+  ],
+  "guesses": [
+   "area: Power Management",
+   "area: Device Model",
+   "area: PM CPU ops"
+  ]
+ },
+ {
+  "number": 50108,
+  "title": "drivers: console: rtt_console: undefined reference to ``__printk_hook_install``",
+  "truth": [
+   "area: Console"
+  ],
+  "guesses": [
+   "area: Console",
+   "area: Logging",
+   "area: Devmux"
+  ]
+ },
+ {
+  "number": 50119,
+  "title": "non-IPI path of SMP is broken",
+  "truth": [
+   "area: Kernel"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Kernel",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 50142,
+  "title": "NXP i.MX RT1024 CPU GPIO access bug.",
+  "truth": [
+   "area: GPIO"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Boards/SoCs",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 50146,
+  "title": "tests: kernel: mem_protect fails on ARMv6-M and ARMv8-M Baseline",
+  "truth": [
+   "area: ARM"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Userspace",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 50165,
+  "title": "boards: riscv: ite: No flash and RAM stats are shown whenever building ITE board",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: RISCV",
+   "area: Flash",
+   "area: Boards/SoCs"
+  ]
+ },
+ {
+  "number": 50218,
+  "title": "rcar_h3ulcb: can: failed to run RTR test cases",
+  "truth": [
+   "area: Tests",
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Kernel",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 50238,
+  "title": "ESP32: rtcio_ll_pullup_disable crash regression",
+  "truth": [
+   "area: GPIO"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller",
+   "area: Bluetooth Audio"
+  ]
+ },
+ {
+  "number": 50255,
+  "title": "Test process crash when run twister with --coverage",
+  "truth": [
+   "area: Testsuite"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Kernel",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 50257,
+  "title": "twister: --coverage option does not work for qemu_x86_64 and other boards",
+  "truth": [
+   "area: Testsuite"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: X86",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 50306,
+  "title": "Not able to flash stm32h735g_disco - TARGET: stm32h7x.cpu0 - Not halted",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: Boards/SoCs",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 50327,
+  "title": "JLink needs flashloader for MIMXRT1060-EVK",
+  "truth": [
+   "area: West"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Flash",
+   "area: Samples"
+  ]
+ },
+ {
+  "number": 50394,
+  "title": "RT685 flash chip size is incorrect",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: MSPI",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 50467,
+  "title": "Possible memory corruption on ARC when userspace is enabled",
+  "truth": [
+   "area: ARC"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Userspace",
+   "area: ARC"
+  ]
+ },
+ {
+  "number": 50520,
+  "title": "Bluetooth: bsim eatt_notif test fails with assertion in some environments",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 50522,
+  "title": "mgmt: mcumgr: img_mgmt: Failure of erase returns nothing",
+  "truth": [
+   "area: mcumgr"
+  ],
+  "guesses": [
+   "area: mcumgr",
+   "area: OSDP",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 50545,
+  "title": "drivers: can: inconsistent behavior when calling can_stop() with pending transmissions",
+  "truth": [
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Build System",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 50570,
+  "title": "samples/drivers/can/counter fails in twister for native_posix",
+  "truth": [
+   "area: Samples",
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: Counter",
+   "area: Twister",
+   "area: CAN"
+  ]
+ },
+ {
+  "number": 50590,
+  "title": "openocd: Can't flash on various STM32 boards",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: Boards/SoCs",
+   "area: West"
+  ]
+ },
+ {
+  "number": 50611,
+  "title": "k_heap_aligned_alloc does not handle a timeout of K_FOREVER correctly",
+  "truth": [
+   "area: Kernel"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Networking",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 50615,
+  "title": "ESP32 GPIO driver",
+  "truth": [
+   "area: GPIO"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Time Aware GPIO",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 50681,
+  "title": "gpio: ite: gpio_ite_configure() neither supporting nor throwing error when gpio is configured with GPIO_DISCONNECTED flag",
+  "truth": [
+   "area: GPIO",
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Time Aware GPIO",
+   "area: Flash"
+  ]
+ },
+ {
+  "number": 50691,
+  "title": "Bluetooth: Host: CONFIG_BT_LOG_SNIFFER_INFO doesn't work as intended without bonding",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Classic"
+  ]
+ },
+ {
+  "number": 50776,
+  "title": "CAN Drivers allow sending FD frames without device being set to FD mode",
+  "truth": [
+   "area: CAN",
+   "area: native port",
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Sensors",
+   "area: LED"
+  ]
+ },
+ {
+  "number": 50789,
+  "title": "west: runners: blackmagicprobe: Doesn't work on windows due to wrong path separator",
+  "truth": [
+   "area: West"
+  ],
+  "guesses": [
+   "area: West",
+   "area: CAN",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 50970,
+  "title": "SAME54_xpro network driver not attached",
+  "truth": [
+   "area: Ethernet"
+  ],
+  "guesses": [
+   "area: Neural Networks",
+   "area: Networking",
+   "area: Counter"
+  ]
+ },
+ {
+  "number": 51060,
+  "title": "10-bit addressing not supported by I2C slave driver for STM32 target",
+  "truth": [
+   "area: I2C"
+  ],
+  "guesses": [
+   "area: I2C",
+   "area: GPIO",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 51076,
+  "title": "ADC channels 8-12 not working on LPC55s6X",
+  "truth": [
+   "area: ADC"
+  ],
+  "guesses": [
+   "area: ADC",
+   "area: Bluetooth",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 51144,
+  "title": "PR #51017 Broke GPIO builds for LPC11u6x platforms",
+  "truth": [
+   "area: GPIO"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Time Aware GPIO",
+   "area: Xen Platform"
+  ]
+ },
+ {
+  "number": 51146,
+  "title": "Running test: drivers: disk: disk_access with RAM disk fails",
+  "truth": [
+   "area: Disk Access",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Disk Access",
+   "area: Tests",
+   "area: modbus"
+  ]
+ },
+ {
+  "number": 51177,
+  "title": "Change SPI configuration (bitrate) with MCUXpresso SPI driver fails",
+  "truth": [
+   "area: SPI"
+  ],
+  "guesses": [
+   "area: SPI",
+   "area: Board/SoC configuration",
+   "area: Boards/SoCs"
+  ]
+ },
+ {
+  "number": 51202,
+  "title": "twister: Integration errors not reported nor counted in the console output but present in the reports.",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Console",
+   "area: Continuous Integration"
+  ]
+ },
+ {
+  "number": 51208,
+  "title": "Bluetooth: Host: ``bt_le_oob_get_local`` gives incorrect address",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Audio"
+  ]
+ },
+ {
+  "number": 51214,
+  "title": "enc28j60 appears to be unable to correctly determine network state",
+  "truth": [
+   "area: Ethernet"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Neural Networks",
+   "area: State Machine Framework"
+  ]
+ },
+ {
+  "number": 51228,
+  "title": "Bluetooth: Privacy in scan roles not updating RPA on timeout",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller",
+   "area: Bluetooth Host"
+  ]
+ },
+ {
+  "number": 51247,
+  "title": "Bluetooth: RPA expired callback inconsistently called",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 51261,
+  "title": "drivers: ieee802154: Drivers allocate RX packets from the TX pool",
+  "truth": [
+   "area: IEEE 802.15.4"
+  ],
+  "guesses": [
+   "area: IEEE 802.15.4",
+   "area: Networking",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 51263,
+  "title": "drivers: ieee802154: IEEE 802.15.4 L2 does not announce (but uses) promisc mode",
+  "truth": [
+   "area: OpenThread",
+   "area: IEEE 802.15.4",
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: IEEE 802.15.4",
+   "area: Networking",
+   "area: CAN"
+  ]
+ },
+ {
+  "number": 51264,
+  "title": "drivers: ieee802154: nrf: wrapped pkt attribute access",
+  "truth": [
+   "area: IEEE 802.15.4"
+  ],
+  "guesses": [
+   "area: IEEE 802.15.4",
+   "area: Disk Access",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 51265,
+  "title": "net: ip: cloning of net_pkt produces dangling ll address pointers and may flip overwrite flag",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Bluetooth",
+   "area: LwM2M"
+  ]
+ },
+ {
+  "number": 51343,
+  "title": "qemu_x86_tiny doesn't place libc-hooks data in z_libc_partition",
+  "truth": [
+   "area: C Library"
+  ],
+  "guesses": [
+   "area: X86",
+   "area: C Library",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 51351,
+  "title": "I2C: ESP32 driver does not support longer clock stretching",
+  "truth": [
+   "area: I2C",
+   "area: Devicetree Binding"
+  ],
+  "guesses": [
+   "area: I2C",
+   "area: Clock control",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 51421,
+  "title": "tests: net: socket: tls: net.socket.tls region ``FLASH`` overflowed",
+  "truth": [
+   "area: Networking",
+   "area: Sockets",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Sockets",
+   "area: Mbed TLS"
+  ]
+ },
+ {
+  "number": 51458,
+  "title": "Only one instance of mcp2515",
+  "truth": [
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Kernel",
+   "area: GPIO"
+  ]
+ },
+ {
+  "number": 51488,
+  "title": "lis2dw12 function latch is misunderstood with drdy latch",
+  "truth": [
+   "area: Sensors"
+  ],
+  "guesses": [
+   "area: Sensors",
+   "area: PWM",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 51528,
+  "title": "spurious warnings when EXTRA_CFLAGS=-save-temps=obj is passed",
+  "truth": [
+   "area: Formatting Output"
+  ],
+  "guesses": [
+   "area: Utilities",
+   "area: Bluetooth",
+   "area: Bluetooth Audio"
+  ]
+ },
+ {
+  "number": 51544,
+  "title": "drivers/pwm/pwm_sam.c - update period and duty cycle issue (workaround + suggestions for fix)",
+  "truth": [
+   "area: PWM",
+   "area: Devicetree Binding"
+  ],
+  "guesses": [
+   "area: PWM",
+   "area: Boards/SoCs",
+   "area: Ethernet"
+  ]
+ },
+ {
+  "number": 51549,
+  "title": "Memory report generation breaks if app and Zephyr is located on different Windows drives",
+  "truth": [
+   "area: Continuous Integration"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Memory Management",
+   "area: Retained Memory"
+  ]
+ },
+ {
+  "number": 51713,
+  "title": "drivers: flash: spi_nor: init fails when flash is busy",
+  "truth": [
+   "area: Flash"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: SPI",
+   "area: Disk Access"
+  ]
+ },
+ {
+  "number": 51731,
+  "title": "Twister has a hard dependency on ``west.log``",
+  "truth": [
+   "area: West"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: West",
+   "area: Debugging"
+  ]
+ },
+ {
+  "number": 51796,
+  "title": "LE Audio: Improve stream coupling for CIS as the unicast client",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Audio"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Audio",
+   "area: Bluetooth Audio"
+  ]
+ },
+ {
+  "number": 51821,
+  "title": "native_posix: Cmake must be run at least twice to find ${CMAKE_STRIP}",
+  "truth": [
+   "area: Toolchains",
+   "area: Build System"
+  ],
+  "guesses": [
+   "area: native port",
+   "area: Build System",
+   "area: Toolchains"
+  ]
+ },
+ {
+  "number": 51829,
+  "title": "qemu_x86: upgrading to q35 breaks networking samples.",
+  "truth": [
+   "area: Ethernet"
+  ],
+  "guesses": [
+   "area: X86",
+   "area: Kernel",
+   "area: Boards/SoCs"
+  ]
+ },
+ {
+  "number": 51872,
+  "title": "Race condition in workqueue can lead to work items being lost",
+  "truth": [
+   "area: Kernel"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Networking",
+   "area: Base OS"
+  ]
+ },
+ {
+  "number": 51944,
+  "title": "lsm6dso sensnsor driver: to enable drdy in pulsed mode call ``lsm6dso_data_ready_mode_set()``",
+  "truth": [
+   "area: Sensors",
+   "area: Devicetree Binding"
+  ],
+  "guesses": [
+   "area: Sensors",
+   "area: Logging",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 52059,
+  "title": "Bluetooth: conn: in multi role configuration incorrect address is set after advertising resume",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller",
+   "area: Bluetooth Host"
+  ]
+ },
+ {
+  "number": 52095,
+  "title": "dfu/mcuboot: dfu/mcuboot.h used BOOT_MAX_ALIGN and BOOT_MAGIC_SZ but does not include ``bootutil/bootutil_public.h``",
+  "truth": [
+   "area: DFU",
+   "area: mcumgr"
+  ],
+  "guesses": [
+   "area: DFU",
+   "area: MCUBoot",
+   "area: USB"
+  ]
+ },
+ {
+  "number": 52196,
+  "title": "Calling ``bt_le_ext_adv_stop()`` can causes failures in connections when support for multiple connections are enabled",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Networking",
+   "area: Bluetooth Controller"
+  ]
+ },
+ {
+  "number": 52216,
+  "title": "spi_transceive with DMA on a STM32 slave returns value incorrect",
+  "truth": [
+   "area: SPI"
+  ],
+  "guesses": [
+   "area: DMA",
+   "area: SPI",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 52228,
+  "title": "Bluetooth: L2CAP: receive a K-frame with payload longer than MPS if Enhanced ATT enabled",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Qualification"
+  ]
+ },
+ {
+  "number": 52309,
+  "title": "SAM0 flash driver with page emulated enabled will not write data at 0 block",
+  "truth": [
+   "area: Flash"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: UART",
+   "area: I2C"
+  ]
+ },
+ {
+  "number": 52317,
+  "title": "drivers: wifi: eswifi: Offload sockets accessing invalid net_context, resulting in errors in FLASH_SR and blocking flash use",
+  "truth": [
+   "area: Wi-Fi"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Sockets",
+   "area: Flash"
+  ]
+ },
+ {
+  "number": 52327,
+  "title": "websocket: websocket_recv_msg breaks when there is no data after header",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Bluetooth",
+   "area: GNSS"
+  ]
+ },
+ {
+  "number": 52353,
+  "title": "bug: sysbuild lost board reversion here",
+  "truth": [
+   "area: Build System",
+   "area: Sysbuild"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Sysbuild",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 52449,
+  "title": "net: ip: igmp: IGMP v2 membership reports are sent to 224.0.0.2 instead of the group being reported",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: SENT",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 52452,
+  "title": "drivers: pwm: loopback test fails on frdm_k64f",
+  "truth": [
+   "area: PWM"
+  ],
+  "guesses": [
+   "area: PWM",
+   "area: Networking",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 52506,
+  "title": "GPIO multiple gaps cause incorrect pinout check",
+  "truth": [
+   "area: GPIO"
+  ],
+  "guesses": [
+   "area: GPIO",
+   "area: Time Aware GPIO",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 52539,
+  "title": "Broken linker script for the esp32 platform",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Linker Scripts",
+   "area: Boards/SoCs",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 52588,
+  "title": "ESP32c3 SPI driver DMA mode limited to 64 byte chunks",
+  "truth": [
+   "area: SPI"
+  ],
+  "guesses": [
+   "area: DMA",
+   "area: SPI",
+   "area: Flash"
+  ]
+ },
+ {
+  "number": 52595,
+  "title": "Twister: unable to run tests on real hardware",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Tests",
+   "area: Samples"
+  ]
+ },
+ {
+  "number": 52614,
+  "title": "Empty \"west build --test-item\" doesn't report warnings/errors",
+  "truth": [
+   "area: West"
+  ],
+  "guesses": [
+   "area: West",
+   "area: Build System",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 52673,
+  "title": "mcux: flexcan: forever waiting semaphore in can_send()",
+  "truth": [
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: MUX",
+   "area: Kernel",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 52718,
+  "title": "Simplify handling of fragments in ``net_buf``",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Networking",
+   "area: Bluetooth"
+  ]
+ },
+ {
+  "number": 52754,
+  "title": "tests/drivers/bbram: Refactor to use a common prj.conf",
+  "truth": [
+   "area: Tests",
+   "area: Battery Backed RAM (bbram)"
+  ],
+  "guesses": [
+   "area: Tests",
+   "area: Battery Backed RAM (bbram)",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 52776,
+  "title": "ite: eSPI driver: espi_it8xxx2_send_vwire() is not setting valid flag along with respective virtual wire when invoked from app code.",
+  "truth": [
+   "area: eSPI"
+  ],
+  "guesses": [
+   "area: eSPI",
+   "area: Networking",
+   "area: Settings"
+  ]
+ },
+ {
+  "number": 52931,
+  "title": "Filesystem Write Fails with Some SD-Cards",
+  "truth": [
+   "area: Disk Access"
+  ],
+  "guesses": [
+   "area: Disk Access",
+   "area: File System",
+   "area: Boards/SoCs"
+  ]
+ },
+ {
+  "number": 52981,
+  "title": "LOG_MODE_MINIMAL do not work with USB_CDC for nRF52840",
+  "truth": [
+   "area: USB"
+  ],
+  "guesses": [
+   "area: USB",
+   "area: Samples",
+   "area: Logging"
+  ]
+ },
+ {
+  "number": 53002,
+  "title": "Incorrect hardware reset cause sets for watchdog reset on stm32h743zi",
+  "truth": [
+   "area: HWINFO"
+  ],
+  "guesses": [
+   "area: Task Watchdog",
+   "area: Reset",
+   "area: Twister"
+  ]
+ },
+ {
+  "number": 53035,
+  "title": "tests-ci : crypto: rand32: random_ctr_drbg test No Console Output(Timeout)",
+  "truth": [
+   "area: Crypto / RNG"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Networking",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 53048,
+  "title": "Bluetooth: legacy advertising doesn't resume if CONFIG_BT_EXT_ADV=y",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 53093,
+  "title": "ARM: Ability to query CFSR on exception",
+  "truth": [
+   "area: ARM"
+  ],
+  "guesses": [
+   "area: ARM",
+   "area: ARM SiP SVC",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 53141,
+  "title": "For pinctrl on STM32 pin cannot be defined as push-pull with low level",
+  "truth": [
+   "area: Pinctrl",
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Pinctrl",
+   "area: Boards/SoCs",
+   "area: GPIO"
+  ]
+ },
+ {
+  "number": 53151,
+  "title": "fs: FAT_FS_API MKFS test uses driver specific calls",
+  "truth": [
+   "area: File System",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: File System",
+   "area: Tests",
+   "area: Logging"
+  ]
+ },
+ {
+  "number": 53247,
+  "title": "ATT timeout followed by a segmentation fault",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Networking",
+   "area: Kernel"
+  ]
+ },
+ {
+  "number": 53306,
+  "title": "scripts: utils: migrate_mcumgr_kconfigs.py: Missing options",
+  "truth": [
+   "area: mcumgr"
+  ],
+  "guesses": [
+   "area: mcumgr",
+   "area: Twister",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 53417,
+  "title": "CAN-FD / MCAN driver: Possible variable overflow for some MCUs",
+  "truth": [
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Kernel",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 53421,
+  "title": "cpp: defined popcount macro prevents use of std::popcount",
+  "truth": [
+   "area: DAI",
+   "area: Bluetooth Mesh",
+   "area: Bluetooth",
+   "area: Toolchains"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: C++",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 53455,
+  "title": "GATT: Deadlock while sending GATT notification from system workqueue thread",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: File System",
+   "area: Key-Value Storage Systems"
+  ]
+ },
+ {
+  "number": 53488,
+  "title": "Missing UUID for PBA and TMAS",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: UUID",
+   "area: Kernel",
+   "area: West"
+  ]
+ },
+ {
+  "number": 53548,
+  "title": "net: ip: igmp: Mechanism to add MAC address for IGMP all systems multicast address to an ethernet multicast hash filter",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Ethernet",
+   "area: hash utils"
+  ]
+ },
+ {
+  "number": 53556,
+  "title": "Cannot add multiple out-of-the-tree secure partitions",
+  "truth": [
+   "area: TF-M"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Kernel",
+   "area: Documentation"
+  ]
+ },
+ {
+  "number": 53568,
+  "title": "Kconfig search has white on white text",
+  "truth": [
+   "area: Documentation Infrastructure"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Kconfig",
+   "area: Linker Scripts"
+  ]
+ },
+ {
+  "number": 53630,
+  "title": "net: ieee802154_6lo: REGRESSION: L2 MAC byte swapping results in wrong IPHC decompression",
+  "truth": [
+   "area: IEEE 802.15.4"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: IEEE 802.15.4",
+   "area: LwM2M"
+  ]
+ },
+ {
+  "number": 53656,
+  "title": "twister: samples: Bogus yaml for code_relocation sample",
+  "truth": [
+   "area: Samples"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Samples",
+   "area: Linker Scripts"
+  ]
+ },
+ {
+  "number": 53673,
+  "title": "samples: posix: gettimeofday does not build on native_posix",
+  "truth": [
+   "area: Samples"
+  ],
+  "guesses": [
+   "area: native port",
+   "area: POSIX",
+   "area: Samples"
+  ]
+ },
+ {
+  "number": 53689,
+  "title": "boards: nrf52840dongle_nrf52840 is missing storage partition definition",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Build System",
+   "area: Board/SoC configuration"
+  ]
+ },
+ {
+  "number": 53696,
+  "title": "sysbuild should not parse the board revision conf",
+  "truth": [
+   "area: Build System",
+   "area: Sysbuild"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Build System",
+   "area: Sysbuild"
+  ]
+ },
+ {
+  "number": 53707,
+  "title": "fs: fcb: Add option to disable CRC for FCB entries",
+  "truth": [
+   "area: File System"
+  ],
+  "guesses": [
+   "area: File System",
+   "area: Logging",
+   "area: mcumgr"
+  ]
+ },
+ {
+  "number": 53753,
+  "title": "[DOC] Mismatch of driver sample overview",
+  "truth": [
+   "area: Samples",
+   "area: Flash"
+  ],
+  "guesses": [
+   "area: Samples",
+   "area: Utilities",
+   "area: Documentation"
+  ]
+ },
+ {
+  "number": 53773,
+  "title": "drivers: ethernet: stm32: Completion of enabling the multicast hash filter",
+  "truth": [
+   "area: Ethernet",
+   "area: Precision Timing"
+  ],
+  "guesses": [
+   "area: Ethernet",
+   "area: Networking",
+   "area: Precision Timing"
+  ]
+ },
+ {
+  "number": 53786,
+  "title": "BLE:DF: slot_plus_us is not set properly",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Continuous Integration",
+   "area: Sensors"
+  ]
+ },
+ {
+  "number": 53913,
+  "title": "net: ip: igmp: IGMP doesn't get initialised because the iface->config.ip.ipv4 pointer is not initialised",
+  "truth": [
+   "area: Networking"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: IEEE 802.15.4",
+   "area: LwM2M"
+  ]
+ },
+ {
+  "number": 53967,
+  "title": "net: http client: HTTP timeout can lead to deadlock of global system queue",
+  "truth": [
+   "area: Networking",
+   "area: HTTP"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Kernel",
+   "area: LwM2M"
+  ]
+ },
+ {
+  "number": 53994,
+  "title": "net: ethernet: Multicast receive packets statistics are not getting updated",
+  "truth": [
+   "area: Networking",
+   "area: Ethernet"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Ethernet",
+   "area: Sockets"
+  ]
+ },
+ {
+  "number": 53995,
+  "title": "drivers: ethernet: stm32: Enable ethernet statistics in the driver",
+  "truth": [
+   "area: Ethernet"
+  ],
+  "guesses": [
+   "area: Ethernet",
+   "area: Precision Timing",
+   "area: Networking"
+  ]
+ },
+ {
+  "number": 54053,
+  "title": "CI:frdm_k64f: kernel.common.stack_protection test failure",
+  "truth": [
+   "area: ARM",
+   "area: Architectures"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Kernel",
+   "area: Tests"
+  ]
+ },
+ {
+  "number": 54078,
+  "title": "No activity on can_tx when running the ISO-TP sample",
+  "truth": [
+   "area: Samples",
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: Bluetooth ISO",
+   "area: Bluetooth",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 54086,
+  "title": "test:rio:frdm_k64f: rio user_space test fails with zephyr-v3.2.0-3842-g7ffc20082023",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Tests",
+   "area: Ethernet"
+  ]
+ },
+ {
+  "number": 54087,
+  "title": "tests:igmp:frdm_k64f: igmp test fails",
+  "truth": [
+   "area: Networking",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Tests",
+   "area: Sockets"
+  ]
+ },
+ {
+  "number": 54104,
+  "title": "Bluetooth: Host: Bonding information distribution in the non-bondable mode",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Classic"
+  ]
+ },
+ {
+  "number": 54136,
+  "title": "Socket error after deregistration causes RD client state machine to re-register",
+  "truth": [
+   "area: LwM2M"
+  ],
+  "guesses": [
+   "area: Networking",
+   "area: Sockets",
+   "area: State Machine Framework"
+  ]
+ },
+ {
+  "number": 54172,
+  "title": "Bluetooth: GATT: Written value of gatt_cf_cfg data may be dropped on power down",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 54173,
+  "title": "Bluetooth: GATT: Change awareness of bonded GATT Client is not maintained on reconnection after reboot",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 54254,
+  "title": "tests: canbus: isotp: conformance: test fails with CONFIG_SYS_CLOCK_TICKS_PER_SEC=100",
+  "truth": [
+   "area: Tests",
+   "area: CAN"
+  ],
+  "guesses": [
+   "area: CAN",
+   "area: Kernel",
+   "area: Clock control"
+  ]
+ },
+ {
+  "number": 54316,
+  "title": "RTT is not working correctly on STM32U5 series",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Boards/SoCs",
+   "area: Networking",
+   "area: Logging"
+  ]
+ },
+ {
+  "number": 54335,
+  "title": "tests/kernel/fatal/no-multithreading/kernel.no-mt.cpu_exception failing on qemu_cortex_m3",
+  "truth": [
+   "area: Kernel",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Logging"
+  ]
+ },
+ {
+  "number": 54366,
+  "title": "tests: pin_get_config failed on it8xxx2_evb, again",
+  "truth": [
+   "area: GPIO"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: GPIO"
+  ]
+ },
+ {
+  "number": 54428,
+  "title": "esp32 invalid flash dependencies",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: MSPI",
+   "area: UART"
+  ]
+ },
+ {
+  "number": 54440,
+  "title": "tests/net/lib/lwm2m/lwm2m_registry/subsys.net.lib.lwm2m.lwm2m_registry fails to build w/toolchains that don't support newlib",
+  "truth": [
+   "area: LwM2M",
+   "area: Networking",
+   "area: Tests"
+  ],
+  "guesses": [
+   "area: LwM2M",
+   "area: Networking",
+   "area: C Library"
+  ]
+ },
+ {
+  "number": 54492,
+  "title": "west: twister return code ignored by west",
+  "truth": [
+   "area: West"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: West",
+   "area: Build System"
+  ]
+ },
+ {
+  "number": 54516,
+  "title": "twister: Quarantine verify works incorrectly with integration mode",
+  "truth": [
+   "area: Twister"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: Continuous Integration",
+   "area: Samples"
+  ]
+ },
+ {
+  "number": 54563,
+  "title": "Variable uninitialised in flash_stm32_page_layout",
+  "truth": [
+   "area: Flash"
+  ],
+  "guesses": [
+   "area: Flash",
+   "area: Boards/SoCs",
+   "area: MSPI"
+  ]
+ },
+ {
+  "number": 54580,
+  "title": "samples/subsys/task_wdt fails with timeout on s32z270dc2_r52 boards",
+  "truth": [
+   "area: Task Watchdog",
+   "area: Samples"
+  ],
+  "guesses": [
+   "area: Samples",
+   "area: Task Watchdog",
+   "area: Watchdog"
+  ]
+ },
+ {
+  "number": 54605,
+  "title": "native_posix_64 platform broken in Twister",
+  "truth": [
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Twister",
+   "area: native port",
+   "area: Linker Scripts"
+  ]
+ },
+ {
+  "number": 54613,
+  "title": "Bluetooth: Unable to enable PAST as advertiser without periodic sync support",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Controller",
+   "area: Bluetooth Host"
+  ]
+ },
+ {
+  "number": 54730,
+  "title": "intel_adsp_ace15_mtpm: cpp.main.minimal test failing",
+  "truth": [
+   "area: Toolchains",
+   "area: Build System",
+   "area: Boards/SoCs"
+  ],
+  "guesses": [
+   "area: Kernel",
+   "area: Tests",
+   "area: Memory Management"
+  ]
+ },
+ {
+  "number": 54763,
+  "title": "doc: Copyright notice should be updated to 2015-2023",
+  "truth": [
+   "area: Documentation Infrastructure"
+  ],
+  "guesses": [
+   "area: Documentation",
+   "area: Bluetooth",
+   "area: Sensors"
+  ]
+ },
+ {
+  "number": 54770,
+  "title": "Bluetooth: GATT: CCC and CF values written by privacy-disabled peer before bonding may be lost",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Mesh"
+  ]
+ },
+ {
+  "number": 54786,
+  "title": "doc: Version selector should link to latest LTS version instead of 2.7.0",
+  "truth": [
+   "area: Documentation Infrastructure"
+  ],
+  "guesses": [
+   "area: Build System",
+   "area: Boards/SoCs",
+   "area: Documentation"
+  ]
+ },
+ {
+  "number": 54813,
+  "title": "Bluetooth: host: Implicit sc_indicate declaration when Service Changed is disabled",
+  "truth": [
+   "area: Bluetooth",
+   "area: Bluetooth Host"
+  ],
+  "guesses": [
+   "area: Bluetooth",
+   "area: Bluetooth Host",
+   "area: Bluetooth Classic"
+  ]
+ },
+ {
+  "number": 54873,
+  "title": "doc: Remove Google Analytics tracking code from generated documentation.",
+  "truth": [
+   "area: Documentation Infrastructure"
+  ],
+  "guesses": [
+   "area: Documentation",
+   "area: Build System",
+   "area: Documentation Infrastructure"
+  ]
+ }
+]

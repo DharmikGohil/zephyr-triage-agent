@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from scripts.build_walkthrough import excerpts
 
 from bootstrap.app import DEMO_RUNS_PER_MINUTE, create_app
 from bootstrap.env import Settings
@@ -40,17 +41,22 @@ def test_the_saved_example_matches_what_the_agent_says_today(demo):
     assert live["draft"] == saved["draft"]
 
 
-def test_the_results_on_the_page_match_the_saved_report(demo):
+def test_the_test_squares_match_the_saved_report(demo):
     path = Path(__file__).parents[2] / "docs/benchmarks/triage_test.json"
     report = json.loads(path.read_text())
-    first = round(report["top1"] * report["issues"])
-    top3 = round(report["top3"] * report["issues"])
-    page = demo.get("/").text
-    for number in (first, top3 - first, report["issues"] - top3):
-        assert f"<b>{number}</b>" in page
-    script = demo.get("/static/app.js").text
-    assert f"i < {first}" in script
-    assert f"i < {top3}" in script
+    bugs = demo.get("/static/exam.json").json()
+    first = sum(b["guesses"][:1] != [] and b["guesses"][0] in b["truth"] for b in bugs)
+    top3 = sum(bool(set(b["guesses"]) & set(b["truth"])) for b in bugs)
+    assert len(bugs) == report["issues"]
+    assert first == round(report["top1"] * len(bugs))
+    assert top3 == round(report["top3"] * len(bugs))
+
+
+def test_the_walkthrough_shows_the_code_as_it_is_today(demo):
+    """Fails after a change to shown code. Run scripts/build_walkthrough.py to record it again."""
+    shown = demo.get("/static/walkthrough.json").json()
+    assert shown["code"] == excerpts()
+    assert "Inside the agent" in demo.get("/inside").text
 
 
 def test_no_live_issues_and_a_limit_for_everyone(demo):

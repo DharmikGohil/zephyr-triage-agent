@@ -7,6 +7,7 @@
 <meta name="description" content="Give it a Zephyr RTOS bug title. It finds the area the bug belongs to, shows the evidence, and drafts a reply for a person to approve.">
 <meta name="theme-color" content="#11437f">
 <link rel="stylesheet" href="/static/app.css">
+<script src="/static/common.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -15,7 +16,7 @@
 <header class="board">
   <nav class="wrap nav" aria-label="Page">
     <span class="brand">Zephyr triage agent</span>
-    <a href="#how">How it decides</a>
+    <a href="/inside">Inside the agent</a>
     <a href="#exam">Test results</a>
     <a href="https://github.com/DharmikGohil/zephyr-triage-agent">Code</a>
   </nav>
@@ -71,7 +72,7 @@
 
   <section id="how" class="how">
     <h2>How it decides</h2>
-    <p class="lead">There is no chatbot behind this page. The agent looks things up and counts votes, so every answer can be checked.</p>
+    <p class="lead">There is no chatbot behind this page. The agent looks things up and counts votes, so every answer can be checked. <a href="/inside">Follow one bug through the whole system</a></p>
     <ol>
       <li><h3>Search</h3><p>It compares your title with 582 bugs that were already fixed, by shared words and by related words. It also searches 802 documentation pages.</p></li>
       <li><h3>Look up</h3><p>Boards, chips and drivers are matched against a map of exact facts taken from Zephyr’s own files.</p></li>
@@ -82,16 +83,20 @@
 
   <section id="exam" class="exam">
     <div>
-      <h2>Tested on 194 bugs it had never seen</h2>
-      <p>The right answer for each bug is the area where the real fix was made. All of these bugs are newer than the ones the agent learned from.</p>
+      <h2>Check it yourself on 194 real bugs</h2>
+      <p>The agent never saw these bugs while it was built. The right answer is the area where the real fix was made. Pick a square to compare the two.</p>
       <ul class="legend">
-        <li><i class="first"></i><b>117</b> right on the first guess</li>
-        <li><i class="top3"></i><b>26</b> right on the second or third</li>
-        <li><i class="miss"></i><b>51</b> missed</li>
+        <li><i class="first"></i><b id="count-first">117</b> right on the first guess</li>
+        <li><i class="top3"></i><b id="count-top3">26</b> right on the second or third</li>
+        <li><i class="miss"></i><b id="count-miss">51</b> missed</li>
       </ul>
       <p>Always guessing the most common area would get 19 right. <a href="https://github.com/DharmikGohil/zephyr-triage-agent/blob/main/docs/EVALUATION.md">Read how it was tested</a></p>
     </div>
-    <div class="grid" id="grid" role="img" aria-label="194 squares, one for each test bug: 117 right on the first guess, 26 on the second or third, 51 missed"></div>
+    <div>
+      <div class="grid" id="grid" role="group" aria-label="Test bugs. Use the arrow keys to move."></div>
+      <button id="random" class="plain" type="button">Pick a random bug</button>
+      <div class="picked" id="picked" aria-live="polite"></div>
+    </div>
   </section>
 </main>
 

@@ -46,5 +46,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def page() -> FileResponse:
         return FileResponse(WEB / "index.html", headers={"Content-Security-Policy": PAGE_POLICY})
 
+    @app.get("/inside", include_in_schema=False)
+    async def inside() -> FileResponse:
+        return FileResponse(WEB / "inside.html", headers={"Content-Security-Policy": PAGE_POLICY})
+
     app.mount("/static", StaticFiles(directory=WEB / "static"))
     return app

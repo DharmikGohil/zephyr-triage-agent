@@ -48,6 +48,8 @@ uv sync
 PYTHONPATH=src uv run python -m bootstrap.cli "drivers: can: mcan: wrong timing on nucleo_g474re"
 ```
 
+The demo page is at `/`, and `/inside` follows one bug through the whole system with the code and data of each step.
+
 Other commands: `make dev` (API and demo page on port 8000), `make mcp` (MCP server on port 8001), `make eval`, `make check` (everything CI runs).
 
 To run the API and the MCP server as two containers:

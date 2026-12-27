@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Zephyr triage agent</title>
+<meta name="description" content="One real bug followed through the agent: the tools it calls, the data it reads, the code that runs and what happens when something fails.">
+<meta name="theme-color" content="#11437f">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/inside.css">
+<script src="/static/common.js" defer></script>
+<script src="/static/inside.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#steps">Skip to the walkthrough</a>
+<header class="board">
+  <nav class="wrap nav" aria-label="Page">
+    <a class="brand" href="/">Zephyr triage agent</a>
+    <a href="/" class="here">Try it</a>
+    <a href="/#exam">Test results</a>
+    <a href="https://github.com/DharmikGohil/zephyr-triage-agent">Code</a>
+  </nav>
+  <div class="wrap intro">
+    <h1>Inside the agent</h1>
+    <p>Follow one bug report from its title to a finished reply. The values and the code below were recorded from a real run, not written for this page.</p>
+    <p class="case" id="case"></p>
+  </div>
+
+  <section class="wrap tour" aria-label="Walkthrough">
+    <div class="scroller" id="scroller"><svg id="plan" viewBox="0 0 1080 404" role="img" aria-label="The web page calls an API, which runs an agent with five steps: gather, classify, duplicate, draft and review. The gather step calls a tool server with four tools, and each tool reads its own data."></svg></div>
+    <div class="player">
+      <button id="play" class="gold" type="button">Play the run</button>
+      <ol id="steps"></ol>
+    </div>
+    <div class="stage">
+      <div class="story" id="story" aria-live="polite"></div>
+      <figure class="code"><figcaption id="where"></figcaption><pre tabindex="0"><code id="code"></code></pre></figure>
+    </div>
+  </section>
+</header>
+
+<main class="wrap">
+  <section class="part fail">
+    <div>
+      <h2>What happens when a tool fails</h2>
+      <p>Servers time out and passwords expire. The agent retries only when trying again can help. Pick a failure to see the rule at work.</p>
+      <div class="choices" id="choices" role="group" aria-label="Failure"></div>
+      <p class="small">This is a simulation of the rules in <a href="https://github.com/DharmikGohil/zephyr-triage-agent/blob/main/triage-backend/src/infrastructure/services/tools/retry.py">retry.py</a>. The waits are the longest the rules allow.</p>
+    </div>
+    <ol class="attempts" id="attempts" aria-live="polite"></ol>
+  </section>
+
+  <section class="part">
+    <h2>Where the right answers come from</h2>
+    <p class="lead">Nobody labelled the bugs by hand. The answers were worked out from Zephyr’s own history. Here is one real bug.</p>
+    <ol class="proof">
+      <li><h3>Release notes</h3><p>Zephyr 3.0 lists the bugs it fixed, with their titles.</p><samp>#39541 can: mcux_flexcan: wrong timing calculation</samp></li>
+      <li><h3>Fix</h3><p>A change in the code says which bug it fixes.</p><samp>drivers: can: flexcan: fix timing parameter limits</samp></li>
+      <li><h3>File</h3><p>That change touched one file.</p><samp>drivers/can/can_mcux_flexcan.c</samp></li>
+      <li><h3>Area</h3><p>Zephyr’s maintainers list says who owns that file.</p><samp class="end">CAN</samp></li>
+    </ol>
+    <div class="funnel" id="funnel" role="img" aria-label="5,065 bug titles in the release notes, 1,042 with a fix that names them, 970 with a clear area. Of those, 582 to learn from, 194 for tuning and 194 for the final test."></div>
+  </section>
+
+  <section class="part layers">
+    <div>
+      <h2>How the code is arranged</h2>
+      <p>The rules sit in the middle and know nothing about the tools around them. A check in GitHub Actions fails if an inner layer reaches outwards.</p>
+      <div class="rings" id="rings" role="group" aria-label="Layers of the code"></div>
+    </div>
+    <div class="layer" id="layer" aria-live="polite"></div>
+  </section>
+
+  <section class="part">
+    <h2>What was measured, and what it changed</h2>
+    <div class="measured">
+      <div>
+        <h3>Which search finds the right area?</h3>
+        <p>Share of 194 tuning bugs where one of the first five results came from a right area. Using both is slightly better, so the agent uses both.</p>
+        <div class="bars" id="search-bars"></div>
+      </div>
+      <div>
+        <h3>Why were 77 first guesses wrong?</h3>
+        <p>Each miss is traced to the step that caused it. Most had the right area in the evidence but ranked it too low, so ranking is the next thing to improve.</p>
+        <div class="bars" id="miss-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>How it was made</h2>
+    <p class="lead">Built in one day with Claude Code. These are the decisions and the mistakes along the way.</p>
+    <ol class="made">
+      <li><h3>Found the answers first</h3><p>GitHub’s bug labels could not be downloaded, so the answers came from the history of fixes instead. The newest bugs were locked away for the final test.</p></li>
+      <li><h3>Fixed a word that vanished</h3><p>“CAN” is a wire standard in cars, but the search threw it away as the English word “can”. Now it keeps the word when it means the wire.</p></li>
+      <li><h3>Tuned on practice bugs only</h3><p>Sixty combinations of vote weights were tried on 194 tuning bugs. The final test was never used to choose anything.</p></li>
+      <li><h3>Dropped a score that misled</h3><p>A first score for hardware labels gave 25%. The data only has a label when the fix touched that hardware, so it measured a gap in the data. It was removed and written down.</p></li>
+      <li><h3>Broke it on purpose</h3><p>Tests cut the connection, send a wrong token, review the same bug twice at once and restart the server halfway. Two real bugs were found this way.</p></li>
+      <li><h3>Made it fit a small server</h3><p>This site runs in 512 MB of memory, so it searches the documentation by words only. The area it picks is not affected.</p></li>
+    </ol>
+    <p class="more">Read more: <a href="https://github.com/DharmikGohil/zephyr-triage-agent/blob/main/docs/DESIGN.md">design decisions</a>, <a href="https://github.com/DharmikGohil/zephyr-triage-agent/blob/main/docs/KNOWLEDGE.md">where each fact is kept</a>, <a href="https://github.com/DharmikGohil/zephyr-triage-agent/blob/main/docs/LIMITATIONS.md">limitations</a></p>
+    <a class="blue cta" href="/">Try the agent</a>
+  </section>
+</main>
+<footer class="wrap">A portfolio project by <a href="https://github.com/DharmikGohil">Dharmik Gohil</a>. Not affiliated with the Zephyr Project.</footer>
+</body>
+</html>

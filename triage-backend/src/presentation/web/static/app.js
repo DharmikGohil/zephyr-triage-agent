@@ -1,5 +1,4 @@
 "use strict";
-const $ = (id) => document.getElementById(id);
 const EXAMPLES = [
   "drivers: can: mcan: wrong timing on nucleo_g474re",
   "Bluetooth: Mesh: provisioning fails on nrf52840dk",
@@ -8,22 +7,9 @@ const EXAMPLES = [
 ];
 const VOTERS = 20; // as many similar bugs as the agent lets vote
 const SHOWN = 7;
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let current = null;
 let wires = [];
 
-function make(tag, text, cls) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (cls) node.className = cls;
-  return node;
-}
-const plain = (label) => label.replace(/^(area|platform): /, "");
-function link(text, url) {
-  const a = make("a", text);
-  if (/^https:\/\//.test(url)) a.href = url;
-  return a;
-}
 function say(id, text, cls) {
   $(id).textContent = text;
   $(id).hidden = !text;
@@ -215,8 +201,51 @@ $("examples").append(...EXAMPLES.map((text) => {
   b.addEventListener("click", () => { $("title").value = text; $("form").requestSubmit(); });
   return b;
 }));
-$("grid").append(...Array.from({ length: 194 }, (_, i) => make("i", undefined, i < 117 ? "first" : i < 143 ? "top3" : "miss")));
 new ResizeObserver(() => drawWires(false)).observe($("map"));
 document.fonts.ready.then(() => drawWires(false));
 markExample();
 fetch("/static/example.json").then((r) => r.json()).then((triage) => { if (!current) show(triage, false); });
+
+/* The test: one square for each bug, so any result can be checked against the real answer. */
+const RESULT = { first: "Right on the first guess", top3: "Right within three guesses", miss: "Missed" };
+function resultOf(bug) {
+  if (bug.truth.includes(bug.guesses[0])) return "first";
+  return bug.guesses.some((g) => bug.truth.includes(g)) ? "top3" : "miss";
+}
+function setUpExam(bugs) {
+  const order = ["first", "top3", "miss"];
+  const sorted = bugs.map((bug) => ({ ...bug, result: resultOf(bug) })).sort((a, b) => order.indexOf(a.result) - order.indexOf(b.result));
+  const squares = sorted.map((bug, i) => {
+    const b = make("button", undefined, bug.result);
+    b.type = "button";
+    b.tabIndex = i ? -1 : 0; // one stop for the Tab key; the arrow keys move inside the grid
+    b.setAttribute("aria-label", `Bug ${bug.number}: ${RESULT[bug.result].toLowerCase()}`);
+    b.addEventListener("click", () => pick(i));
+    return b;
+  });
+  const pick = (i, focus) => {
+    const bug = sorted[i];
+    squares.forEach((s, k) => { s.tabIndex = k === i ? 0 : -1; s.setAttribute("aria-pressed", String(k === i)); });
+    if (focus) squares[i].focus();
+    const real = make("p"), said = make("p"), title = make("h3");
+    title.append(link(`#${bug.number} ${bug.title}`, `https://github.com/zephyrproject-rtos/zephyr/issues/${bug.number}`));
+    real.append(make("span", "Real fix"), make("b", bug.truth.map(plain).join(", ")));
+    said.append(make("span", "Agent said"), make("b", bug.guesses.map(plain).join(", ") || "nothing"));
+    const run = make("button", "Run this bug live", "blue");
+    run.type = "button";
+    run.addEventListener("click", () => { $("title").value = bug.title; $("form").requestSubmit(); $("form").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" }); });
+    $("picked").replaceChildren(make("p", RESULT[bug.result], "verdict " + bug.result), title, real, said, run);
+  };
+  $("grid").replaceChildren(...squares);
+  $("grid").addEventListener("keydown", (event) => {
+    const columns = getComputedStyle($("grid")).gridTemplateColumns.split(" ").length;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[event.key];
+    const next = squares.indexOf(document.activeElement) + step;
+    if (!step || !squares[next]) return;
+    event.preventDefault();
+    pick(next, true);
+  });
+  $("random").addEventListener("click", () => pick(Math.floor(Math.random() * sorted.length)));
+  for (const kind of order) $("count-" + kind).textContent = sorted.filter((b) => b.result === kind).length;
+}
+fetch("/static/exam.json").then((r) => r.json()).then(setUpExam);
