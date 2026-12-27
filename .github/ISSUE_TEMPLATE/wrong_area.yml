@@ -1,0 +1,22 @@
+name: Wrong area
+description: The agent put a bug in the wrong area
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Bug title you entered
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Area the agent chose
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Right area, and how you know
+      description: A link to the fix is the best proof.
+    validations:
+      required: true

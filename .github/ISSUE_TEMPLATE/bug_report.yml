@@ -1,0 +1,20 @@
+name: Something is broken
+description: An error, a crash or a page that does not work
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Live demo or your own copy?
+      description: For your own copy, add the commit.

@@ -9,3 +9,4 @@
 - **One shared token**, not OAuth. `StaticTokenVerifier` is the place to add a real token check.
 - **Documentation is from the latest version**, which may not match the reporter's release.
 - **The demo shows the version without a language model**, which is the one the scores are for.
+- **It cannot tell when a title is not about Zephyr.** It ranks areas for any text that shares a word with its data, so "My phone battery drains fast" gets USB with 67% of the evidence.
