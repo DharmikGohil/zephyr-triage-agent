@@ -6,6 +6,15 @@ from domain.entities.triage_entity import AreaSuggestion, Draft, ReviewDecision,
 
 
 @dataclass(frozen=True)
+class StepFinished:
+    """One step of a run, reported the moment it ends."""
+
+    step: str
+    milliseconds: int
+    detail: str
+
+
+@dataclass(frozen=True)
 class TriageDTO:
     """One triage run, as shown to a reviewer."""
 

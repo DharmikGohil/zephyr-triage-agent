@@ -5,6 +5,7 @@ Requests need `Authorization: Bearer <API_TOKEN>` when `API_TOKEN` is set. Inter
 | Request | Body | Returns |
 |---|---|---|
 | `POST /triages` | `{"title", "body"}` or `{"issue_number"}` | 201 with the run, awaiting review |
+| `POST /triages/live` | the same | One JSON object per line: each step as it ends, then the run |
 | `GET /triages/{id}` | | The run |
 | `POST /triages/{id}/review` | `{"action": "approve" \| "edit" \| "reject", "reviewer", "edited_body"?, "corrected_area"?}` | The finished run |
 | `GET /health` | | `{"status": "ok"}`, no token needed |

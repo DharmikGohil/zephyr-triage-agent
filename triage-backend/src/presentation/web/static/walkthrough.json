@@ -255,8 +255,8 @@
   },
   "review": {
    "file": "triage-backend/src/infrastructure/workflow/langgraph_triage_workflow.py",
-   "start": 105,
-   "end": 120,
+   "start": 139,
+   "end": 154,
    "code": "async def _review_node(self, state: TriageState) -> TriageState:\n    # interrupt() saves the run and stops. On resume this node starts again from its first\n    # line, so nothing with a side effect may stand above it.\n    decision: ReviewDecision = interrupt(\"A person must approve, edit or reject this reply.\")\n    if decision.action is ReviewAction.REJECT:\n        return {\"decision\": decision, \"status\": TriageStatus.REJECTED}\n    update: TriageState = {\"decision\": decision, \"status\": TriageStatus.APPROVED}\n    if decision.action is ReviewAction.EDIT and decision.edited_body:\n        update[\"draft\"] = Draft(decision.edited_body, decision.reviewer)\n    if decision.corrected_area:\n        chosen = AreaSuggestion(\n            decision.corrected_area, 1.0, (f\"chosen by {decision.reviewer}\",)\n        )\n        rest = tuple(a for a in state[\"areas\"] if a.area != decision.corrected_area)\n        update[\"areas\"] = (chosen, *(replace(a, confidence=0.0) for a in rest))\n    return update"
   },
   "retry": {

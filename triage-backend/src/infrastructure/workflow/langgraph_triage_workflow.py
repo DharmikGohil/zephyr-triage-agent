@@ -4,7 +4,9 @@ gather -> classify -> check_duplicate -> draft -> review (waits for a person) ->
 """
 
 import asyncio
+import time
 from collections import deque
+from collections.abc import AsyncIterator, Callable
 from dataclasses import asdict, replace
 from typing import Any
 from uuid import uuid4
@@ -26,7 +28,7 @@ from domain.entities.triage_entity import (
     TriageStatus,
 )
 from domain.errors.triage_errors import InvalidReviewError, TriageNotFoundError
-from domain.interfaces.dtos.triage_dto import TriageDTO
+from domain.interfaces.dtos.triage_dto import StepFinished, TriageDTO
 from domain.interfaces.services.triage_workflow import ITriageWorkflow
 from domain.services.duplicate_policy import find_duplicate
 from domain.use_cases.triage.classify_issue_usecase import (
@@ -38,6 +40,38 @@ from domain.use_cases.triage.gather_evidence_usecase import GatherEvidenceUseCas
 from infrastructure.workflow.triage_state import STATE_TYPES, TriageState
 
 TRIAGE = TypeAdapter(TriageDTO)
+
+
+def _gathered(change: TriageState) -> str:
+    evidence = change["evidence"]
+    if evidence.unavailable:
+        return f"could not search: {', '.join(evidence.unavailable)}"
+    named = ", ".join(h.name for h in evidence.hardware) or "no hardware named"
+    return f"{len(evidence.similar_issues)} bugs, {len(evidence.docs)} doc passages, {named}"
+
+
+def _classified(change: TriageState) -> str:
+    areas = change["areas"]
+    if not areas:
+        return "no area found"
+    return f"{areas[0].area.removeprefix('area: ')}, {areas[0].confidence:.0%} of the evidence"
+
+
+def _compared(change: TriageState) -> str:
+    duplicate = change["duplicate"]
+    return f"looks like #{duplicate.number}" if duplicate else "looks new"
+
+
+def _drafted(change: TriageState) -> str:
+    return f"{len(change['draft'].body.split())} words, by {change['draft'].written_by}"
+
+
+STEP_DETAILS: dict[str, Callable[[TriageState], str]] = {
+    "gather": _gathered,
+    "classify": _classified,
+    "check_duplicate": _compared,
+    "draft": _drafted,
+}
 
 
 def state_serializer() -> JsonPlusSerializer:
@@ -120,11 +154,28 @@ class LangGraphTriageWorkflow(ITriageWorkflow):
         return update
 
     async def start(self, issue: Issue) -> TriageDTO:
+        async for event in self.follow(issue):
+            if isinstance(event, TriageDTO):
+                return event
+        raise RuntimeError("The run ended without a result.")
+
+    async def follow(self, issue: Issue) -> AsyncIterator[StepFinished | TriageDTO]:
         triage_id = uuid4().hex
-        await self._graph.ainvoke({"issue": issue}, self._config(triage_id))
+        began = time.perf_counter()
+        stream = self._graph.astream(
+            {"issue": issue}, self._config(triage_id), stream_mode="updates"
+        )
+        async for update in stream:
+            for step, change in update.items():
+                if step in STEP_DETAILS:  # LangGraph also reports the interrupt here
+                    now = time.perf_counter()
+                    yield StepFinished(
+                        step, round((now - began) * 1000), STEP_DETAILS[step](change)
+                    )
+                    began = now
         triage = await self.get(triage_id)
         await self._forget_old_runs(triage_id)
-        return triage
+        yield triage
 
     async def _forget_old_runs(self, newest: str) -> None:
         """With `keep_last` set, deletes the oldest runs started since this process began."""

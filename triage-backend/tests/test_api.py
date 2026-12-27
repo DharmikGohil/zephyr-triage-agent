@@ -1,5 +1,7 @@
 """The whole application on the real data: HTTP, workflow, MCP, search and ontology."""
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -34,8 +36,19 @@ def test_triage_and_review(client):
     assert client.post(f"{url}/review", json=review, headers=HEADERS).status_code == 409
 
 
+def test_a_live_run_reports_each_step_and_then_the_result(client):
+    with client.stream("POST", "/triages/live", json={"title": TITLE}, headers=HEADERS) as reply:
+        events = [json.loads(line) for line in reply.iter_lines()]
+    steps = [e["step"]["step"] for e in events[:-1]]
+    assert steps == ["gather", "classify", "check_duplicate", "draft"]
+    assert events[1]["step"]["detail"].startswith("CAN, ")
+    triage = events[-1]["triage"]
+    assert client.get(f"/triages/{triage['id']}", headers=HEADERS).json() == triage
+
+
 def test_a_token_is_required(client):
     assert client.post("/triages", json={"title": TITLE}).status_code == 401
+    assert client.post("/triages/live", json={"title": TITLE}).status_code == 401
     wrong = {"Authorization": "Bearer nope"}
     assert client.get("/triages/x", headers=wrong).status_code == 401
     assert client.get("/health").status_code == 200

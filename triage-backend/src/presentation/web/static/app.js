@@ -1,10 +1,22 @@
 "use strict";
-const EXAMPLES = [
-  "drivers: can: mcan: wrong timing on nucleo_g474re",
-  "Bluetooth: Mesh: provisioning fails on nrf52840dk",
-  "spi_nrfx_spim transfer hangs with DMA",
-  "Shell tab-completion with nested dynamic commands fails",
-];
+const EXAMPLES = {
+  "Real parts of Zephyr": [
+    "drivers: can: mcan: wrong timing on nucleo_g474re",
+    "Bluetooth: Mesh: provisioning fails on nrf52840dk",
+    "spi_nrfx_spim transfer hangs with DMA",
+    "usb: cdc_acm: device not enumerated after reset",
+    "logging: messages lost when buffer is full",
+    "net: tcp: connection hangs after retransmission",
+  ],
+  "Hard cases": [
+    "can: mcux_flexcan: wrong timing calculation",
+    "Shell tab-completion with more than two levels of nested dynamic commands fails",
+    "it does not work please help",
+    "asdfgh qwerty",
+  ],
+};
+const LIVE = [["gather", "Search", "Asking three tools"], ["classify", "Vote", "Counting votes"], ["check_duplicate", "Compare", "Looking for a duplicate"], ["draft", "Draft", "Writing the reply"], ["review", "You", "Your turn next"]];
+const PACE = 550; // the steps often finish faster than anyone can read, so each is shown at least this long
 const VOTERS = 20; // as many similar bugs as the agent lets vote
 const SHOWN = 7;
 let current = null;
@@ -28,6 +40,63 @@ async function call(path, body) {
   if (response.status === 401) throw new Error("This server needs a token, so the page cannot use it.");
   if (typeof data.detail === "string") throw new Error(data.detail);
   throw new Error(data.error?.message ?? "The server could not handle this title. Try a different one.");
+}
+
+/* The live run: the server sends each step the moment it ends. */
+async function followRun(title, onStep) {
+  let response;
+  try {
+    response = await fetch("/triages/live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title }) });
+  } catch {
+    throw new Error("The server did not answer. Check your connection and try again.");
+  }
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401) throw new Error("This server needs a token, so the page cannot use it.");
+    throw new Error(typeof data.detail === "string" ? data.detail : "The server could not handle this title. Try a different one.");
+  }
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let rest = "";
+  let triage = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const lines = (rest + value).split("\n");
+    rest = lines.pop();
+    for (const line of lines) {
+      const event = JSON.parse(line);
+      if (event.step) onStep(event.step); else triage = event.triage;
+    }
+  }
+  if (!triage) throw new Error("The run stopped before it finished. Try again.");
+  return triage;
+}
+function setLive(i, state, detail, time) {
+  const li = $("live").children[i];
+  li.className = state;
+  if (state === "on") li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  li.querySelector("span").textContent = detail;
+  li.querySelector("small").textContent = time === undefined ? "" : time < 1 ? "under 1 ms" : time.toLocaleString("en") + " ms";
+}
+function drawLive() {
+  $("live").replaceChildren(...LIVE.map(([, name]) => { const li = make("li"); li.append(make("b", name), make("span"), make("small")); return li; }));
+}
+/* Shows steps in order, each for at least PACE, however fast they arrive. */
+function livePlayer() {
+  drawLive();
+  setLive(0, "on", LIVE[0][2]);
+  let shown = Promise.resolve();
+  return {
+    step(event) {
+      const i = LIVE.findIndex(([key]) => key === event.step);
+      shown = shown.then(async () => {
+        if (!calm.matches) await new Promise((r) => setTimeout(r, PACE));
+        setLive(i, "done", event.detail, event.milliseconds);
+        setLive(i + 1, "on", LIVE[i + 1][2]);
+      });
+    },
+    finished: () => shown,
+  };
 }
 
 /* Everything that points to an area: words in the title, then the similar bugs that voted. */
@@ -148,7 +217,7 @@ function showFacts(triage) {
 }
 
 function markExample() {
-  for (const b of $("examples").children) b.setAttribute("aria-pressed", String(b.textContent === $("title").value));
+  for (const b of $("examples").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.textContent === $("title").value));
 }
 
 $("form").addEventListener("submit", async (event) => {
@@ -156,19 +225,23 @@ $("form").addEventListener("submit", async (event) => {
   if ($("run").disabled) return;
   markExample();
   $("run").disabled = true;
-  $("run").textContent = "Searching";
+  $("run").textContent = "Running";
   $("routing").classList.add("busy");
   say("notice", "");
+  if ($("live").getBoundingClientRect().bottom > innerHeight * 0.75) $("routing").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
   const slow = setTimeout(() => say("notice", "The free server is waking up. This can take a minute or two."), 5000);
   try {
-    const triage = await call("/triages", { title: $("title").value.trim() });
-    clearTimeout(slow);
+    const player = livePlayer();
+    const triage = await followRun($("title").value.trim(), (step) => { clearTimeout(slow); say("notice", ""); player.step(step); });
+    await player.finished();
     show(triage, true);
+    setLive(4, "on", "Approve, edit or reject below");
     $("routing").focus({ preventScroll: true });
-    if ($("map").getBoundingClientRect().top > innerHeight * 0.7) $("routing").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
   } catch (error) {
     clearTimeout(slow);
+    if (current) showSaved(current);
     say("notice", error.message);
+    $("notice").scrollIntoView({ behavior: "auto", block: "center" });
   }
   $("routing").classList.remove("busy");
   $("run").disabled = false;
@@ -185,6 +258,7 @@ async function decide(action) {
     const done = await call(`/triages/${current.id}/review`, { action: edited ? "edit" : action, reviewer: "Demo visitor", edited_body: edited ? text : null });
     $("actions").hidden = true;
     $("reply").readOnly = true;
+    setLive(4, "done", done.status === "rejected" ? "Rejected" : edited ? "Approved with edits" : "Approved");
     if (done.status === "rejected") say("outcome", "Reply rejected. The run is finished.", "outcome off");
     else say("outcome", edited ? "Reply approved with your edits. The run is finished." : "Reply approved. The run is finished.", "outcome");
   } catch (error) {
@@ -195,16 +269,33 @@ async function decide(action) {
 $("approve").addEventListener("click", () => decide("approve"));
 $("reject").addEventListener("click", () => decide("reject"));
 
-$("examples").append(...EXAMPLES.map((text) => {
-  const b = make("button", text);
-  b.type = "button";
-  b.addEventListener("click", () => { $("title").value = text; $("form").requestSubmit(); });
-  return b;
-}));
+/* The live strip for a run that is already on the page. */
+function showSaved(triage) {
+  const e = triage.evidence;
+  const first = triage.areas[0];
+  drawLive();
+  setLive(0, "done", `${e.similar_issues.length} bugs, ${e.docs.length} doc passages, ${e.hardware.map((h) => h.name).join(", ") || "no hardware named"}`);
+  setLive(1, "done", first ? `${plain(first.area)}, ${Math.round(first.confidence * 100)}% of the evidence` : "no area found");
+  setLive(2, "done", triage.duplicate_of ? "looks like #" + triage.duplicate_of : "looks new");
+  setLive(3, "done", `${triage.draft.body.split(/\s+/).length} words, by ${triage.draft.written_by}`);
+  setLive(4, "on", "Approve, edit or reject below");
+}
+for (const [name, titles] of Object.entries(EXAMPLES)) {
+  const group = make("div");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", name);
+  group.append(make("p", name), ...titles.map((text) => {
+    const b = make("button", text);
+    b.type = "button";
+    b.addEventListener("click", () => { $("title").value = text; $("form").requestSubmit(); });
+    return b;
+  }));
+  $("examples").append(group);
+}
 new ResizeObserver(() => drawWires(false)).observe($("map"));
 document.fonts.ready.then(() => drawWires(false));
 markExample();
-fetch("/static/example.json").then((r) => r.json()).then((triage) => { if (!current) show(triage, false); });
+fetch("/static/example.json").then((r) => r.json()).then((triage) => { if (!current) { show(triage, false); showSaved(triage); } });
 
 /* The test: one square for each bug, so any result can be checked against the real answer. */
 const RESULT = { first: "Right on the first guess", top3: "Right within three guesses", miss: "Missed" };
