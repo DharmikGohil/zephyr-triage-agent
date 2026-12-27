@@ -1,0 +1,447 @@
+{
+ "status": "awaiting_review",
+ "issue": {
+  "title": "drivers: can: mcan: wrong timing on nucleo_g474re",
+  "body": "",
+  "number": null,
+  "url": null
+ },
+ "areas": [
+  {
+   "area": "area: CAN",
+   "confidence": 0.484,
+   "reasons": [
+    "8 similar fixed issue(s): #39541, #33978, #37691",
+    "title mentions: canbus"
+   ]
+  },
+  {
+   "area": "area: Precision Timing",
+   "confidence": 0.11,
+   "reasons": [
+    "title mentions: timing"
+   ]
+  },
+  {
+   "area": "area: Sensors",
+   "confidence": 0.065,
+   "reasons": [
+    "2 similar fixed issue(s): #35910, #35871"
+   ]
+  }
+ ],
+ "platforms": [
+  "platform: STM32"
+ ],
+ "duplicate_of": null,
+ "evidence": {
+  "similar_issues": [
+   {
+    "number": 39541,
+    "title": "can: mcux_flexcan: wrong timing calculation",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/39541",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "267a83e94b15adb6fe5d95b1eb46455c17af9d18",
+    "fix_subject": "drivers: can: flexcan: fix timing parameter limits",
+    "score": 0.2226
+   },
+   {
+    "number": 33978,
+    "title": "MCP2515 wrong BRP value",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/33978",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "73db443320d735deebe028261b7f8d7c136f0032",
+    "fix_subject": "drivers: can: can_mcp2515: fix BRP bits value",
+    "score": 0.0679
+   },
+   {
+    "number": 37691,
+    "title": "samples/subsys/canbus/isotp/sample.subsys.canbus.isotp fails to build on mimxrt1170_evk_cm7",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/37691",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "b6a3dc8d715d0cdb6edeb9e144f2687fd569cb16",
+    "fix_subject": "drivers: can: mcux_flexcan: Update to support rt1170",
+    "score": 0.0573
+   },
+   {
+    "number": 34375,
+    "title": "drivers: can: CAN configure fails when CONFIG_CAN_FD_MODE is enabled",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/34375",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "8d5a0664d29ae43a71325bb0b2aa9834dba3c473",
+    "fix_subject": "drivers: can: fix can_configure() when CAN-FD is enabled",
+    "score": 0.0953
+   },
+   {
+    "number": 38930,
+    "title": "Low Power mode not functional on nucleo_l073rz",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/38930",
+    "areas": [
+     "area: Boards/SoCs"
+    ],
+    "fix_commit": "21be2c83749e235a277979b6059a85b61795de50",
+    "fix_subject": "boards: nucleo_l073rz: Set LSI as LPTIM clock source",
+    "score": 0.0694
+   },
+   {
+    "number": 37781,
+    "title": "nucleo_l496zg lpuart1 driver not working",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/37781",
+    "areas": [
+     "area: Clock control"
+    ],
+    "fix_commit": "482198bf79874ebea1730cd16f8e1b263e207d28",
+    "fix_subject": "drivers: clock_control: stm32: enable PWR clock unconditionally",
+    "score": 0.1184
+   },
+   {
+    "number": 34734,
+    "title": "Can handler doesn't compile with CONFIG_USERSPACE",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/34734",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "18e9ec70d6259569f5dd3775414cb2087f6eb7b4",
+    "fix_subject": "drivers: can: can_set_bitrate is not a syscall",
+    "score": 0.0
+   },
+   {
+    "number": 34862,
+    "title": "CAN ISO-TP implementation not using local work queue",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/34862",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "374629af906a24add294b1c3b945128cb6a486e8",
+    "fix_subject": "canbus: isotp: remove unused work queue",
+    "score": 0.0628
+   },
+   {
+    "number": 34015,
+    "title": "cfb sample \"Device not found\" for esp32 when SSD1306 is enabled",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/34015",
+    "areas": [
+     "area: I2C"
+    ],
+    "fix_commit": "c58a21872020d966a02f69e7e7433239788ebc19",
+    "fix_subject": "drivers: i2c: fix timing and stop bit",
+    "score": 0.0
+   },
+   {
+    "number": 35910,
+    "title": "LIS2MDL reporting wrong temperature",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/35910",
+    "areas": [
+     "area: Sensors"
+    ],
+    "fix_commit": "e879be1dbb364ea007c5e6734bbbbcbb24eaf75b",
+    "fix_subject": "drivers/sensor: lis2mdl: Fix temperature sample handling",
+    "score": 0.0651
+   },
+   {
+    "number": 40070,
+    "title": "canbus: isotp: Violations of k_fifo and net_buf API usage",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/40070",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "27fc74feffdb18fe129e1149c2cf2f4a20269df9",
+    "fix_subject": "canbus: isotp: fix net_buf usage in recv function",
+    "score": 0.0524
+   },
+   {
+    "number": 40290,
+    "title": "CAN_STM32: Build error with CONFIG_CAN_AUTO_BUS_OFF_RECOVERY=n",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/40290",
+    "areas": [
+     "area: CAN"
+    ],
+    "fix_commit": "f7f0bc7022b28fe14a654d19323567310f9ab091",
+    "fix_subject": "drivers: can: Fixed timeout values comparison",
+    "score": 0.0
+   },
+   {
+    "number": 32918,
+    "title": "[Coverity CID :219528] Arguments in wrong order in tests/drivers/pwm/pwm_loopback/src/main.c",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/32918",
+    "areas": [
+     "area: PWM",
+     "area: Tests"
+    ],
+    "fix_commit": "c746a5419b4fe0c373fd5efe88aada4c3e4f389d",
+    "fix_subject": "tests: drivers: pwm: fix order of parameters",
+    "score": 0.0733
+   },
+   {
+    "number": 33866,
+    "title": "uart: TX_DONE occurs before transmission is complete.",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/33866",
+    "areas": [
+     "area: UART"
+    ],
+    "fix_commit": "7235b09bb255a5e236366a3babddb3ae9e4d2593",
+    "fix_subject": "drivers: uart: stm32: Fixes timing of TX_DONE generation.",
+    "score": 0.0
+   },
+   {
+    "number": 35871,
+    "title": "LPS22HH sensor reporting wrong pressure data",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/35871",
+    "areas": [
+     "area: Sensors"
+    ],
+    "fix_commit": "4e8c809d743ebe9774ac3455fbcc7768cc95631d",
+    "fix_subject": "drivers/sensor: lps22hh: Fix the raw to kPa sample conversion",
+    "score": 0.0574
+   },
+   {
+    "number": 41251,
+    "title": "RT1170 EVK Can does not send data",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/41251",
+    "areas": [
+     "area: Boards/SoCs"
+    ],
+    "fix_commit": "9a07e5ac0df57be3171a7fb1cc0bf6de9792be44",
+    "fix_subject": "soc: mimxrt11xx: Fix CAN peripheral for RT11xx",
+    "score": 0.0
+   },
+   {
+    "number": 34341,
+    "title": "SWO logging and DWT timing collision",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/34341",
+    "areas": [
+     "area: Logging"
+    ],
+    "fix_commit": "ecf89143da0df6f9bd7346149415830372798430",
+    "fix_subject": "logging: Do not set CYCCNTENA to zero in swo backend",
+    "score": 0.0884
+   },
+   {
+    "number": 34023,
+    "title": "test_prevent_interruption has wrong data type for key",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/34023",
+    "areas": [
+     "area: Kernel",
+     "area: Tests"
+    ],
+    "fix_commit": "a7ea624d7e52d22b57464288889c12af6c760996",
+    "fix_subject": "tests: kernel: key has wrong type in test_prevent_interruption",
+    "score": 0.051
+   },
+   {
+    "number": 35097,
+    "title": "arch.interrupt: fails on NXP Cortex-M0+ platforms",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/35097",
+    "areas": [
+     "area: Kernel",
+     "area: Tests"
+    ],
+    "fix_commit": "04c736d98db37ce114be0597b46c334d9ce5f6c0",
+    "fix_subject": "tests: interrupt: refine the offload case not rely on delay timing",
+    "score": 0.0
+   },
+   {
+    "number": 37444,
+    "title": "MSI-X: wrong register referenced in map_msix_table()",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/37444",
+    "areas": [
+     "area: PCI",
+     "area: Ethernet",
+     "area: I2C",
+     "area: UART"
+    ],
+    "fix_commit": "f70ecc10995434b8de494f1f2cc0129becfb5c12",
+    "fix_subject": "drivers/pcie: Improve and fix MBAR retrieval depending on use cases",
+    "score": 0.0471
+   },
+   {
+    "number": 38690,
+    "title": "Wrong initialisation priority on different display drivers (eg. ST7735r) cause exception when using lvgl.",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/38690",
+    "areas": [
+     "area: Display"
+    ],
+    "fix_commit": "3ea7fbc66239086afbd48c9e7160dce406eb0bd8",
+    "fix_subject": "display: st77xx: Move initialization to POST_KERNEL",
+    "score": 0.0679
+   },
+   {
+    "number": 35241,
+    "title": "intel_adsp_cavs15: run interrupt testcases failed on ADSP",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/35241",
+    "areas": [
+     "area: Kernel",
+     "area: Tests"
+    ],
+    "fix_commit": "04c736d98db37ce114be0597b46c334d9ce5f6c0",
+    "fix_subject": "tests: interrupt: refine the offload case not rely on delay timing",
+    "score": 0.0
+   },
+   {
+    "number": 38698,
+    "title": "stm32f4_disco: Socket CAN sample not working",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/38698",
+    "areas": [
+     "area: Networking",
+     "area: Sockets"
+    ],
+    "fix_commit": "3844b79e96dfb0c39240c3f13f6eaafce6062edf",
+    "fix_subject": "net: sockets: sockets_can: Allow parallel receive/send",
+    "score": 0.0671
+   },
+   {
+    "number": 38601,
+    "title": "nucleo_f103rb: samples/posix/eventfd/ failed since \"retargetable locking\" addition",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/38601",
+    "areas": [
+     "area: Samples"
+    ],
+    "fix_commit": "123be4f13da2c2be2bdd0db682b9681bdf81f0a6",
+    "fix_subject": "samples/posix: eventfd: Prevent run in twister when SRAM below 32K",
+    "score": 0.0544
+   },
+   {
+    "number": 36814,
+    "title": "Wrong format type for uint32_t",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/36814",
+    "areas": [
+     "area: Logging"
+    ],
+    "fix_commit": "8e9d055d4984468f9296908318950984dae9e5dd",
+    "fix_subject": "logging: use unsigned print format specifier",
+    "score": 0.0596
+   },
+   {
+    "number": 37475,
+    "title": "twister: wrong test statuses in json report",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/37475",
+    "areas": [
+     "area: Twister"
+    ],
+    "fix_commit": "55c3dde32287e24d4a3c4000fa86106d9b71d5b1",
+    "fix_subject": "twister: fix json reporting of build only tests",
+    "score": 0.0602
+   },
+   {
+    "number": 39131,
+    "title": "GATT DB hash calculation is wrong on characteristic declarations using 128-bit UUIDs.",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/39131",
+    "areas": [
+     "area: Bluetooth",
+     "area: Bluetooth Host"
+    ],
+    "fix_commit": "f10daf7c4ac3dd09838fe3cb3ab3de0406f20d38",
+    "fix_subject": "Bluetooth: host: Fix DB hash calculation",
+    "score": 0.0417
+   },
+   {
+    "number": 38591,
+    "title": "nucleo_f091rc: Linking issue since \"align __data_ram/rom_start/end linker\" (65a2de84a9d5c535167951bf1cf610c4f7967ea5)",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/38591",
+    "areas": [
+     "area: Architectures",
+     "area: ARM",
+     "area: ARC",
+     "area: ARM64",
+     "area: RISCV",
+     "area: SPARC",
+     "area: Boards/SoCs"
+    ],
+    "fix_commit": "15e834a6878cb6271cf5d94f56d5f9d4c0a0a915",
+    "fix_subject": "linker: __data_region_start equal to __data_start",
+    "score": 0.0406
+   },
+   {
+    "number": 39409,
+    "title": "runners: canopen: program download fails with slow flash access and/or congested CAN nets",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/39409",
+    "areas": [
+     "area: West",
+     "area: CAN"
+    ],
+    "fix_commit": "10fb5c203b9d57dd93a37ac4a63b96bfb4327e87",
+    "fix_subject": "runners: canopen: poll for flash ready",
+    "score": 0.0506
+   },
+   {
+    "number": 33275,
+    "title": "ehl_crb: samples/subsys/shell/shell_module does not work",
+    "url": "https://github.com/zephyrproject-rtos/zephyr/issues/33275",
+    "areas": [
+     "area: Shell",
+     "area: Samples"
+    ],
+    "fix_commit": "b88559a31c783f7196235ce98c18af3a4a54ecae",
+    "fix_subject": "sample: subsys: shell: shell_module: add config for timing at boot",
+    "score": 0.0
+   }
+  ],
+  "docs": [
+   {
+    "title": "CAN Shell: Configuration",
+    "url": "https://docs.zephyrproject.org/latest/hardware/peripherals/can/shell.html",
+    "text": "The CAN shell allows for configuring the CAN controller mode and timing, along with starting and stopping the processing of CAN frames. The CAN controller mode and timing can only be changed while the CAN controller is stopped, which is the initial setting upon boot-up. The initial CAN controller mode is set to normal and the initial timing is set according to the bitrate, sample-point, bitrate-data, and sample-point-data devicetree properties.",
+    "areas": [
+     "area: CAN"
+    ],
+    "score": 0.0598
+   },
+   {
+    "title": "CAN Shell: Starting and Stopping",
+    "url": "https://docs.zephyrproject.org/latest/hardware/peripherals/can/shell.html",
+    "text": "After the timing and mode has been configured as needed, the CAN controller can be started using the can start subcommand as shown below. This will enable reception and transmission of CAN frames. console uart:~$ can start can@0 starting can@0 Prior to reconfiguring the timing or mode, the CAN controller needs to be stopped using the can stop subcommand as shown below: console uart:~$ can stop can@0 stopping can@0",
+    "areas": [
+     "area: CAN"
+    ],
+    "score": 0.0637
+   },
+   {
+    "title": "CAN Controller: Setting the bitrate",
+    "url": "https://docs.zephyrproject.org/latest/hardware/peripherals/can/controller.html",
+    "text": "The bitrate and sampling point is initially set at runtime. To change it from the application, one can use the can_set_timing API. The can_calc_timing function can calculate timing from a bitrate and sampling point in permille. The following example sets the bitrate to 250k baud with the sampling point at 87.5%. C struct can_timing timing; const struct device *const can_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_canbus)); int ret; ret = can_calc_timing(can_dev, &timing, 250000, 875); if (ret > 0) { LOG_INF(\"Sample-Point error: %d\", ret); } if (ret < 0) { LOG_ERR(\"Failed to calc a valid timing\"); return; } ret = can_stop(can_dev); if (ret != 0) { LOG_ERR(\"Failed to stop CAN controller\"); } ret = can_set_timing(can_dev, &timing); if (ret != 0) { LOG_ERR(\"Failed to set timing\"); } ret = can_start(can_dev); if (ret != 0) { LOG_ERR(\"Failed to start CAN controller\"); } A similar API exists for calculating and setting the timing for the data phase for CAN FD capable controllers. See can_set_timing_data and can_calc_timing_data.",
+    "areas": [
+     "area: CAN"
+    ],
+    "score": 0.026
+   },
+   {
+    "title": "CAN Shell: Timing",
+    "url": "https://docs.zephyrproject.org/latest/hardware/peripherals/can/shell.html",
+    "text": "The classic CAN bitrate/CAN FD arbitration phase bitrate can be configured using the can bitrate subcommand as shown below. The bitrate is specified in bits per second. console uart:~$ can bitrate can@0 125000 setting bitrate to 125000 bps If CONFIG_CAN_FD_MODE is enabled, the data phase bitrate can be configured using the can dbitrate subcommand as shown below. The bitrate is specified in bits per second. console uart:~$ can dbitrate can@0 1000000 setting data bitrate to 1000000 bps Both of these subcommands allow specifying an optional sample point in per mille and a (Re)Synchronization Jump Width (SJW) in Time Quanta as positional arguments. Refer to the interactive help of the subcommands for more details. It is also possible to configure the raw bit timing using the can timing and can dtiming subcommands. Refer to the interactive help output for these subcommands for details on the required arguments.",
+    "areas": [
+     "area: CAN"
+    ],
+    "score": 0.0316
+   }
+  ],
+  "hardware": [
+   {
+    "name": "nucleo_g474re",
+    "kind": "Board",
+    "vendors": [
+     "st"
+    ],
+    "socs": [
+     "stm32g474xx"
+    ],
+    "labels": [
+     "platform: STM32"
+    ]
+   }
+  ],
+  "unavailable": []
+ },
+ "draft": {
+  "body": "Thanks for the report.\nThis looks like it belongs to `area: CAN`.\n\nEarlier issues that may help:\n- #39541: can: mcux_flexcan: wrong timing calculation\n- #33978: MCP2515 wrong BRP value\n- #37691: samples/subsys/canbus/isotp/sample.subsys.canbus.isotp fails to build on mimxrt1170_evk_cm7\n\nRelated documentation:\n- CAN Controller: Setting the bitrate: https://docs.zephyrproject.org/latest/hardware/peripherals/can/controller.html\n- CAN Shell: Configuration: https://docs.zephyrproject.org/latest/hardware/peripherals/can/shell.html",
+  "written_by": "template"
+ },
+ "decision": null
+}

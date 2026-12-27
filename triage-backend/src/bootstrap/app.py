@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 import presentation.api
 from bootstrap.container import open_container
@@ -14,9 +15,9 @@ from presentation.api.rate_limiter import RateLimiter
 from presentation.api.triage_routes import create_triage_router
 
 DEMO_RUNS_PER_MINUTE = 30
-PAGE = Path(presentation.api.__path__[0]).parent / "web/index.html"
+WEB = Path(presentation.api.__path__[0]).parent / "web"
 PAGE_POLICY = (
-    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+    "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; "
     "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 )
 
@@ -43,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/", include_in_schema=False)
     async def page() -> FileResponse:
-        return FileResponse(PAGE, headers={"Content-Security-Policy": PAGE_POLICY})
+        return FileResponse(WEB / "index.html", headers={"Content-Security-Policy": PAGE_POLICY})
 
+    app.mount("/static", StaticFiles(directory=WEB / "static"))
     return app

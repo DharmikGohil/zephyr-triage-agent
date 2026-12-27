@@ -1,0 +1,222 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const EXAMPLES = [
+  "drivers: can: mcan: wrong timing on nucleo_g474re",
+  "Bluetooth: Mesh: provisioning fails on nrf52840dk",
+  "spi_nrfx_spim transfer hangs with DMA",
+  "Shell tab-completion with nested dynamic commands fails",
+];
+const VOTERS = 20; // as many similar bugs as the agent lets vote
+const SHOWN = 7;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let current = null;
+let wires = [];
+
+function make(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+const plain = (label) => label.replace(/^(area|platform): /, "");
+function link(text, url) {
+  const a = make("a", text);
+  if (/^https:\/\//.test(url)) a.href = url;
+  return a;
+}
+function say(id, text, cls) {
+  $(id).textContent = text;
+  $(id).hidden = !text;
+  if (cls !== undefined) $(id).className = cls;
+}
+
+async function call(path, body) {
+  let response;
+  try {
+    response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch {
+    throw new Error("The server did not answer. Check your connection and try again.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (response.ok) return data;
+  if (response.status === 401) throw new Error("This server needs a token, so the page cannot use it.");
+  if (typeof data.detail === "string") throw new Error(data.detail);
+  throw new Error(data.error?.message ?? "The server could not handle this title. Try a different one.");
+}
+
+/* Everything that points to an area: words in the title, then the similar bugs that voted. */
+function evidenceOf(triage) {
+  const top = triage.areas.map((a) => a.area);
+  const place = (areas) => { const i = areas.map((a) => top.indexOf(a)).filter((x) => x >= 0); return i.length ? Math.min(...i) : top.length; };
+  const rows = [];
+  triage.areas.forEach((a, target) => a.reasons.forEach((reason) => {
+    const words = reason.match(/^title mentions: (.+)$/);
+    const driver = reason.match(/^names the driver (.+)$/);
+    if (words) rows.push({ target, tag: "Title", text: words[1].replace("canbus", "can"), width: 5 });
+    if (driver) rows.push({ target, tag: "Driver", text: driver[1], width: 5 });
+  }));
+  const voters = triage.evidence.similar_issues.slice(0, VOTERS).filter((s) => s.score > 0);
+  const most = Math.max(...voters.map((s) => s.score), 0);
+  const ranked = [...voters].sort((a, b) => b.score - a.score);
+  // The closest bugs, plus the closest one for any listed area that would otherwise show no reason.
+  const chosen = new Set(ranked.slice(0, SHOWN));
+  top.forEach((_, i) => { const best = ranked.find((s) => place(s.areas) === i); if (best && ![...chosen].some((s) => place(s.areas) === i) && !rows.some((r) => r.target === i)) chosen.add(best); });
+  ranked.filter((s) => chosen.has(s)).forEach((s) => rows.push({
+    target: place(s.areas), tag: "#" + s.number, text: s.title, url: s.url,
+    duplicate: s.number === triage.duplicate_of, width: 1.5 + 4.5 * (s.score / most),
+  }));
+  return rows.sort((a, b) => a.target - b.target); // stable, so strongest stays first and wires do not cross
+}
+
+function show(triage, moving) {
+  current = triage;
+  const [first] = triage.areas;
+  const rows = evidenceOf(triage);
+  $("answer").textContent = first ? plain(first.area) : "No clear area";
+  const bugs = first?.reasons.map((r) => r.match(/^(\d+) similar/)?.[1]).find(Boolean);
+  $("why").textContent = !first ? "Nothing in this title matches a known bug or area. Name the part of Zephyr that fails, such as a driver or a protocol."
+    : first.confidence < 0.2 ? "The evidence is spread thin, so treat this as a weak guess."
+    : bugs ? `${bugs === "1" ? "One similar bug was" : bugs + " similar bugs were"} fixed in this area. It holds ${Math.round(first.confidence * 100)}% of the evidence, which is not the same as the chance of being right.`
+    : `It holds ${Math.round(first.confidence * 100)}% of the evidence, which is not the same as the chance of being right.`;
+
+  $("evidence").replaceChildren(...rows.map((row) => {
+    const li = make("li");
+    const box = make("div");
+    box.append(row.url ? link(row.text, row.url) : make("strong", row.text));
+    const name = triage.areas[row.target] ? plain(triage.areas[row.target].area) : "another area";
+    box.append(make("span", "Points to " + name, row.target === 0 ? "to win" : "to"));
+    li.append(make("span", row.tag, "tag"), box);
+    if (row.duplicate) li.append(make("span", "Possible duplicate", "dupe"));
+    return li;
+  }));
+  const shares = triage.areas.map((a) => ({ name: plain(a.area), share: a.confidence }));
+  const rest = 1 - shares.reduce((sum, a) => sum + a.share, 0);
+  if (shares.length && rest > 0.005) shares.push({ name: "All other areas", share: rest, other: true });
+  $("areas").replaceChildren(...shares.map((a, i) => {
+    const li = make("li", undefined, a.other ? "other" : i === 0 ? "win" : "");
+    li.append(make("span", a.name, "name"), make("span", Math.round(a.share * 100) + "%", "share"));
+    return li;
+  }));
+  $("map").hidden = !shares.length;
+  wires = rows;
+  drawWires(moving);
+  showFacts(triage);
+  $("reply").value = triage.draft.body;
+  $("reply").readOnly = false;
+  $("actions").hidden = false;
+  say("outcome", "");
+}
+
+function drawWires(moving) {
+  const svg = $("wires");
+  svg.replaceChildren();
+  if (getComputedStyle(svg).display === "none" || $("map").hidden) return;
+  const origin = $("map").getBoundingClientRect();
+  const from = [...$("evidence").children].map((n) => n.getBoundingClientRect());
+  const to = [...$("areas").children].map((n) => n.getBoundingClientRect());
+  const add = (tag, attributes) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
+    svg.append(node);
+    return node;
+  };
+  const lines = wires.map((wire, i) => {
+    const end = to[Math.min(wire.target, to.length - 1)];
+    const group = wires.filter((w) => w.target === wire.target);
+    const gap = Math.min(11, (end.height - 16) / group.length);
+    return { wire, x1: from[i].right - origin.left, y1: from[i].top + from[i].height / 2 - origin.top, x2: end.left - origin.left,
+      y2: end.top + end.height / 2 - origin.top + (group.indexOf(wire) - (group.length - 1) / 2) * gap };
+  });
+  // Going down, the upper wire turns last; going up, the lower one does. That keeps them apart.
+  const down = lines.filter((l) => l.y2 >= l.y1).reverse();
+  const up = lines.filter((l) => l.y2 < l.y1);
+  for (const set of [down, up]) set.forEach((l, i) => {
+    const room = l.x2 - l.x1 - 44;
+    const x = l.x1 + 22 + (room * (i + 1)) / (set.length + 1);
+    const bend = Math.min(9, Math.abs(l.y2 - l.y1) / 2);
+    const turn = Math.sign(l.y2 - l.y1) * bend;
+    const win = l.wire.target === 0 ? "win" : "";
+    const path = add("path", { class: win, "stroke-width": l.wire.width, d: `M${l.x1} ${l.y1}H${x - bend}L${x} ${l.y1 + turn}V${l.y2 - turn}L${x + bend} ${l.y2}H${l.x2}` });
+    add("circle", { class: win, cx: l.x1, cy: l.y1, r: 5 });
+    if (moving && !calm.matches) {
+      const length = path.getTotalLength();
+      path.animate([{ strokeDasharray: length, strokeDashoffset: length }, { strokeDasharray: length, strokeDashoffset: 0 }], { duration: 650, easing: "ease-out" });
+    }
+  });
+}
+
+function showFacts(triage) {
+  const chains = triage.evidence.hardware.map((h) => {
+    const box = make("div", undefined, "chain");
+    const step = (name, role) => { const d = make("div"); d.append(make("b", name), make("span", role)); box.append(d); };
+    step(h.name, h.kind === "Soc" ? "Chip" : h.kind);
+    if (h.kind === "Board" && h.socs.length) step(h.socs.join(", "), h.socs.length > 1 ? "Chips on this board" : "Chip on this board");
+    if (h.labels.length) step(h.labels.map(plain).join(", "), h.kind === "Driver" ? "Area of this driver" : "Platform of this chip");
+    return box;
+  });
+  const missing = triage.evidence.unavailable;
+  $("hardware").replaceChildren(...(chains.length ? chains : [make("p", missing.includes("hardware") ? "The hardware lookup failed, so this was not checked." : "No board, chip or driver is named, so the reply asks for the board.")]));
+  const docs = triage.evidence.docs.map((d) => { const li = make("li"); li.append(link(d.title, d.url)); return li; });
+  $("docs").replaceChildren(...(docs.length ? docs : [make("li", missing.includes("documentation") ? "The documentation search failed, so this was not checked." : "No page matches this title.")]));
+  say("notice", missing.includes("similar issues") ? "The search for similar bugs failed, so this answer rests on the title alone." : "");
+}
+
+function markExample() {
+  for (const b of $("examples").children) b.setAttribute("aria-pressed", String(b.textContent === $("title").value));
+}
+
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if ($("run").disabled) return;
+  markExample();
+  $("run").disabled = true;
+  $("run").textContent = "Searching";
+  $("routing").classList.add("busy");
+  say("notice", "");
+  const slow = setTimeout(() => say("notice", "The free server is waking up. This can take a minute or two."), 5000);
+  try {
+    const triage = await call("/triages", { title: $("title").value.trim() });
+    clearTimeout(slow);
+    show(triage, true);
+    $("routing").focus({ preventScroll: true });
+    if ($("map").getBoundingClientRect().top > innerHeight * 0.7) $("routing").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+  } catch (error) {
+    clearTimeout(slow);
+    say("notice", error.message);
+  }
+  $("routing").classList.remove("busy");
+  $("run").disabled = false;
+  $("run").textContent = "Find the area";
+});
+
+async function decide(action) {
+  const text = $("reply").value.trim();
+  const edited = action === "approve" && text !== current.draft.body.trim();
+  $("approve").disabled = $("reject").disabled = true;
+  try {
+    // The example on first load is a saved run, so it has to be started before it can be reviewed.
+    if (!current.id) current = { ...current, id: (await call("/triages", { title: current.issue.title })).id };
+    const done = await call(`/triages/${current.id}/review`, { action: edited ? "edit" : action, reviewer: "Demo visitor", edited_body: edited ? text : null });
+    $("actions").hidden = true;
+    $("reply").readOnly = true;
+    if (done.status === "rejected") say("outcome", "Reply rejected. The run is finished.", "outcome off");
+    else say("outcome", edited ? "Reply approved with your edits. The run is finished." : "Reply approved. The run is finished.", "outcome");
+  } catch (error) {
+    say("outcome", error.message, "outcome bad");
+  }
+  $("approve").disabled = $("reject").disabled = false;
+}
+$("approve").addEventListener("click", () => decide("approve"));
+$("reject").addEventListener("click", () => decide("reject"));
+
+$("examples").append(...EXAMPLES.map((text) => {
+  const b = make("button", text);
+  b.type = "button";
+  b.addEventListener("click", () => { $("title").value = text; $("form").requestSubmit(); });
+  return b;
+}));
+$("grid").append(...Array.from({ length: 194 }, (_, i) => make("i", undefined, i < 117 ? "first" : i < 143 ? "top3" : "miss")));
+new ResizeObserver(() => drawWires(false)).observe($("map"));
+document.fonts.ready.then(() => drawWires(false));
+markExample();
+fetch("/static/example.json").then((r) => r.json()).then((triage) => { if (!current) show(triage, false); });
