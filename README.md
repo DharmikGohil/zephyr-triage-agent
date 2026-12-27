@@ -2,6 +2,8 @@
 
 **Reads a Zephyr RTOS issue, works out which subsystem it belongs to, finds similar fixed issues and docs, and drafts a reply for a person to approve.**
 
+**[Live demo](https://zephyr-triage-agent.onrender.com)** and **[a walkthrough of one run](https://zephyr-triage-agent.onrender.com/inside)**. The free server sleeps when nobody visits, so the first load can take a minute or two.
+
 Built with LangGraph, MCP, Chroma, an RDF/OWL ontology, FastAPI and Python 3.12.
 
 ## Results
