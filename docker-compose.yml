@@ -1,0 +1,26 @@
+# API_TOKEN=... MCP_TOKEN=... docker compose up --build
+x-app: &app
+  build: triage-backend
+  environment: &env
+    API_TOKEN: ${API_TOKEN:?set API_TOKEN}
+    MCP_TOKEN: ${MCP_TOKEN:?set MCP_TOKEN}
+    MCP_URL: http://mcp:8001/mcp
+    GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+services:
+  mcp:
+    <<: *app
+    command: ["python", "-m", "bootstrap.mcp_server"]
+    environment:
+      <<: *env
+      MCP_HOST: 0.0.0.0
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["triages:/app/var"]
+    depends_on: [mcp]
+
+volumes:
+  triages:

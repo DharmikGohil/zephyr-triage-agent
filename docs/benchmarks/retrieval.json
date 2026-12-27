@@ -1,0 +1,104 @@
+{
+  "split": "dev",
+  "rows": [
+    {
+      "index": "issues",
+      "method": "keyword",
+      "hit_at_5": 0.7629,
+      "mrr": 0.6479
+    },
+    {
+      "index": "issues",
+      "method": "vector",
+      "hit_at_5": 0.732,
+      "mrr": 0.6505
+    },
+    {
+      "index": "issues",
+      "method": "hybrid",
+      "hit_at_5": 0.768,
+      "mrr": 0.6618
+    },
+    {
+      "index": "docs",
+      "method": "keyword",
+      "chunk_words": 100,
+      "overlap": 20,
+      "chunks": 9214,
+      "hit_at_5": 0.4948,
+      "mrr": 0.4088
+    },
+    {
+      "index": "docs",
+      "method": "vector",
+      "chunk_words": 100,
+      "overlap": 20,
+      "chunks": 9214,
+      "hit_at_5": 0.4897,
+      "mrr": 0.4328
+    },
+    {
+      "index": "docs",
+      "method": "hybrid",
+      "chunk_words": 100,
+      "overlap": 20,
+      "chunks": 9214,
+      "hit_at_5": 0.5103,
+      "mrr": 0.4537
+    },
+    {
+      "index": "docs",
+      "method": "keyword",
+      "chunk_words": 200,
+      "overlap": 40,
+      "chunks": 6353,
+      "hit_at_5": 0.5,
+      "mrr": 0.4125
+    },
+    {
+      "index": "docs",
+      "method": "vector",
+      "chunk_words": 200,
+      "overlap": 40,
+      "chunks": 6353,
+      "hit_at_5": 0.4794,
+      "mrr": 0.4217
+    },
+    {
+      "index": "docs",
+      "method": "hybrid",
+      "chunk_words": 200,
+      "overlap": 40,
+      "chunks": 6353,
+      "hit_at_5": 0.5206,
+      "mrr": 0.4614
+    },
+    {
+      "index": "docs",
+      "method": "keyword",
+      "chunk_words": 400,
+      "overlap": 80,
+      "chunks": 5387,
+      "hit_at_5": 0.4948,
+      "mrr": 0.4103
+    },
+    {
+      "index": "docs",
+      "method": "vector",
+      "chunk_words": 400,
+      "overlap": 80,
+      "chunks": 5387,
+      "hit_at_5": 0.5,
+      "mrr": 0.4402
+    },
+    {
+      "index": "docs",
+      "method": "hybrid",
+      "chunk_words": 400,
+      "overlap": 80,
+      "chunks": 5387,
+      "hit_at_5": 0.5258,
+      "mrr": 0.4717
+    }
+  ]
+}

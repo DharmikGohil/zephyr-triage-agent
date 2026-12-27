@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: triage-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Format and lint
+        run: |
+          uv run ruff format --check src tests scripts
+          uv run ruff check src tests scripts
+      - name: Type check
+        run: uv run mypy src
+      - name: Architecture boundaries
+        working-directory: triage-backend/src
+        run: uv run lint-imports --config ../pyproject.toml
+      - name: Tests
+        run: uv run pytest
+
+  evaluation:
+    runs-on: ubuntu-latest
+    needs: backend
+    defaults:
+      run:
+        working-directory: triage-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Score the held-out issues and fail on a regression
+        env:
+          PYTHONPATH: src
+        run: >
+          uv run python -m scripts.evaluate
+          --out triage_report.json --check ../docs/benchmarks/triage_test.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triage-report
+          path: triage-backend/triage_report.json

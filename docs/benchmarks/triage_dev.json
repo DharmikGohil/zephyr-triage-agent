@@ -1,0 +1,997 @@
+{
+  "issues": 194,
+  "top1": 0.6186,
+  "top3": 0.7526,
+  "majority_baseline": 0.1031,
+  "docs_hit": 0.5052,
+  "miss_causes": {
+    "agent: the right area was in the evidence but ranked lower": 59,
+    "retrieval: no similar issue from this area was found": 13,
+    "data: no past issue in this area": 2
+  },
+  "misses": [
+    {
+      "number": 42227,
+      "title": "Teensy41 support SDHC - Storage init Error",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Disk Access",
+        "area: Networking",
+        "area: Kernel"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42380,
+      "title": "USDHC driver encounters usage fault during frequency setting",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Settings",
+        "area: CPU Frequency Scaling",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42403,
+      "title": "'crc16_ansi()' isn't CRC-16-ANSI",
+      "expected": [
+        "area: Base OS",
+        "area: CRC"
+      ],
+      "suggested": [
+        "area: mcumgr",
+        "area: CRC",
+        "area: Utilities"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 42477,
+      "title": "Linker scripts not working properly on xtensa",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Linker Scripts",
+        "area: Xtensa",
+        "area: Networking"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42559,
+      "title": "6LoCAN samples fail due to null pointer dereference",
+      "expected": [
+        "area: Networking",
+        "area: CAN",
+        "area: Ethernet",
+        "area: Kconfig"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: Networking",
+        "area: Bluetooth Mesh"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42586,
+      "title": "Net buffer macros rely on GCC extension",
+      "expected": [
+        "area: Networking"
+      ],
+      "suggested": [
+        "area: Networking Buffers",
+        "area: Toolchains",
+        "area: Bluetooth"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42665,
+      "title": "tests: kernel.common.context: test failure on imxrt series platform",
+      "expected": [
+        "area: Timer"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Xen Platform"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 42756,
+      "title": "mec15xxevb_assy6853: ringbuffer testsuite failing once due to a timeout randomly when run multiple times.",
+      "expected": [
+        "area: Utilities",
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Testsuite"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42831,
+      "title": "Do the atomic* functions require protection from optimization?",
+      "expected": [
+        "area: Base OS"
+      ],
+      "suggested": [
+        "area: Devicetree",
+        "area: Base OS",
+        "area: Kernel"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42847,
+      "title": "it8xxx2_evb: Multiple tests in tests/subsys/portability/cmsis_rtos_v2 fail.",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Portability",
+        "area: Tests",
+        "area: CMSIS API Layer"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42851,
+      "title": "it8xxx2_evb: Mutlitple tests in tests/kernel/contex fail.",
+      "expected": [
+        "area: Timer"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Device Model"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 42881,
+      "title": "Arduino due missing 'arduino_i2c' alias.",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: I2C",
+        "area: HW Emulation",
+        "area: Samples"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 42953,
+      "title": "it8xxx2_evb: Test in tests/kernel/timer/timer_api fail.",
+      "expected": [
+        "area: Timer"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Timer"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 43378,
+      "title": "TLS availability misdetection when ZEPHYR_TOOLCHAIN_VARIANT is not set",
+      "expected": [
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Mbed TLS",
+        "area: Sockets"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43470,
+      "title": "wifi: esp_at: race condition on mutex's leading to deadlock",
+      "expected": [
+        "area: Wi-Fi"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Wi-Fi",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43513,
+      "title": "it8xxx2_evb: tests/kernel/sleep failed",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Demand Paging"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43587,
+      "title": "arm: trustzone: Interrupts using FPU causes usage fault when ARM_NONSECURE_PREEMPTIBLE_SECURE_CALLS is disabled",
+      "expected": [
+        "area: TF-M"
+      ],
+      "suggested": [
+        "area: ARM",
+        "area: Kernel",
+        "area: Bluetooth"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 43661,
+      "title": "Newlib math library not working with user mode threads",
+      "expected": [
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: C Library",
+        "area: Sensors",
+        "area: Kernel"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43828,
+      "title": "Intel CAVS: multiple tests under tests/boards/intel_adsp/smoke are failing",
+      "expected": [
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Memory Management"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43835,
+      "title": "``zephyr_library_compile_options()`` fails to apply if the same setting is set for multiple libraries in a single project",
+      "expected": [
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: C Library",
+        "area: Settings",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43887,
+      "title": "SystemView tracing with STM32L0x fails to compile",
+      "expected": [
+        "area: Debugging",
+        "area: UART"
+      ],
+      "suggested": [
+        "area: tracing",
+        "area: Tracing",
+        "area: CAN"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43891,
+      "title": "networking: detect initialisation failures of backing drivers",
+      "expected": [
+        "area: Wi-Fi"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Networking Buffers",
+        "area: PTP"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 43930,
+      "title": "nRF52833 High Power Consumption with 32.768kHz RC Oscillator",
+      "expected": [
+        "area: Clock control"
+      ],
+      "suggested": [
+        "area: Power Management",
+        "area: Boards/SoCs",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 43950,
+      "title": "code_relocation: Add NOCOPY feature breaks windows builds",
+      "expected": [
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: Linker Scripts",
+        "area: Build System"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44043,
+      "title": "Usage fault when running flash shell sample on RT1064 EVK",
+      "expected": [
+        "area: MEMC"
+      ],
+      "suggested": [
+        "area: Flash",
+        "area: Shell",
+        "area: Samples"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44089,
+      "title": "logging: shell backend: null-deref when logs are dropped",
+      "expected": [
+        "area: Shell"
+      ],
+      "suggested": [
+        "area: Logging",
+        "area: Shell",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44092,
+      "title": "rand32_ctr_drbg fails to call the respective initialization routing",
+      "expected": [
+        "area: Random"
+      ],
+      "suggested": [
+        "area: Modem Drivers",
+        "area: Bluetooth",
+        "area: Power Management"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44108,
+      "title": "``CONFIG_ZTEST_NEW_API=y`` broken with ``CONFIG_TEST_USERSPACE=y``",
+      "expected": [
+        "area: Testsuite",
+        "area: Linker Scripts",
+        "area: Boards/SoCs",
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: Benchmarks",
+        "area: Boards/SoCs",
+        "area: Testsuite"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44199,
+      "title": "(U)INT{32,64}_C macro constants do not match the Zephyr stdint types",
+      "expected": [
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: DSP",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44216,
+      "title": "tests: drivers: counter_basic_api: Build failing on LPCxpresso55s69_cpu",
+      "expected": [
+        "area: Devicetree Binding",
+        "area: Clock control"
+      ],
+      "suggested": [
+        "area: Counter",
+        "area: Kernel",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44314,
+      "title": "rddrone_fmuk66: fatal error upon running basic samples",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Samples",
+        "area: Twister",
+        "area: Kernel"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44453,
+      "title": "Linker warnings in watchdog samples and tests built for twr_ke18f",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Watchdog",
+        "area: Samples",
+        "area: Linker Scripts"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44584,
+      "title": "SWO log output does not compile for STM32WB55",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Logging",
+        "area: Formatting Output",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44722,
+      "title": "lib: posix: support for pthread_attr_setstacksize",
+      "expected": [
+        "area: POSIX"
+      ],
+      "suggested": [
+        "area: Tests",
+        "area: POSIX",
+        "area: Networking"
+      ],
+      "cause": "data: no past issue in this area"
+    },
+    {
+      "number": 44737,
+      "title": "Configurable LSE driving capability on H735",
+      "expected": [
+        "area: Clock control",
+        "area: Bluetooth",
+        "area: Bluetooth HCI",
+        "area: Timer",
+        "area: Devicetree Binding"
+      ],
+      "suggested": [],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 44926,
+      "title": "intel_adsp_cavs25: can not build multiple tests under tests/posix/ and tests/lib/newlib/",
+      "expected": [
+        "area: C Library"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: C Library"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 44940,
+      "title": "rom_report creates two identical identifier but for different path in rom.json",
+      "expected": [
+        "area: Continuous Integration"
+      ],
+      "suggested": [
+        "area: JSON",
+        "area: Twister",
+        "area: Documentation Infrastructure"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 44977,
+      "title": "samples: modules: canopennode: failure to initialize settings subsystem on nucleo_g474re",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Samples",
+        "area: Settings",
+        "area: Sensor Subsystem"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45021,
+      "title": "Configurable SDMMC bus width for STM32",
+      "expected": [
+        "area: Disk Access",
+        "area: Devicetree Binding"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: W1",
+        "area: ADC"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45073,
+      "title": "nucleo_h743zi failing twister builds due to NOCACHE_MEMORY warning",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: Memory Management",
+        "area: Retained Memory"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45129,
+      "title": "mimxrt1050_evk: GPIO button pushed only once",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: GPIO",
+        "area: Time Aware GPIO",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45182,
+      "title": "MCUBoot Usage Fault on RT1060 EVK",
+      "expected": [
+        "area: Flash"
+      ],
+      "suggested": [
+        "area: MCUBoot",
+        "area: Boards/SoCs",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45355,
+      "title": "Twister fails when west is not present",
+      "expected": [
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: West",
+        "area: Samples"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45486,
+      "title": "MCUBootloader can't building for imxrt1160_evk_cm7 core",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: CMSIS-Core",
+        "area: ARM",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45505,
+      "title": "NXP MIMXRT1050-EVKB: MCUBoot Serial Recover: mcumgr hangs when trying to upload image",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: mcumgr",
+        "area: MCUBoot",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45611,
+      "title": "GD32 build failure: CAN_MODE_NORMAL is redefined",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: Build Dashboard",
+        "area: USB"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45697,
+      "title": "RING_BUF_DECLARE broken for C++",
+      "expected": [
+        "area: Base OS"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Base OS",
+        "area: Networking Buffers"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45778,
+      "title": "Unable to use thread aware debugging with STM32H743ZI",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Debugging",
+        "area: Time Aware GPIO"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 45779,
+      "title": "Implementing ARCH_EXCEPT on Xtensa unmasks nested interrupt handling bug",
+      "expected": [
+        "area: Xtensa"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Xtensa",
+        "area: Interrupt Controller"
+      ],
+      "cause": "data: no past issue in this area"
+    },
+    {
+      "number": 45845,
+      "title": "tests: The failure test case number increase significantly in CMSIS DSP tests on ARM boards.",
+      "expected": [
+        "area: Twister"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: CMSIS-DSP",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46100,
+      "title": "lib: posix: support for perror()",
+      "expected": [
+        "area: C Library"
+      ],
+      "suggested": [
+        "area: POSIX",
+        "area: Networking",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46164,
+      "title": "scripts: release: ci checks for issues associated with backport prs",
+      "expected": [
+        "area: Continuous Integration"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Bluetooth",
+        "area: Linters"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46167,
+      "title": "esp32: Unable to select GPIO for PWM LED driver channel",
+      "expected": [
+        "area: PWM"
+      ],
+      "suggested": [
+        "area: GPIO",
+        "area: LED",
+        "area: PWM"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46208,
+      "title": "it8xxx2_evb: tests/kernel/sleep failed, elapsed_ms = 2125",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Logging"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46368,
+      "title": "twister : frdm_k64f ：the test case tests/subsys/logging/log_switch_format/logger.syst.v2.immediate/ blocks",
+      "expected": [
+        "area: Logging",
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Logging",
+        "area: Twister"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46459,
+      "title": "Test framework incorrectly uses c++ keyword ``this``",
+      "expected": [
+        "area: Testsuite"
+      ],
+      "suggested": [
+        "area: State Machine Framework",
+        "area: Tests",
+        "area: Testsuite"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46541,
+      "title": "Duplicate IDs used for different Systemview trace events",
+      "expected": [
+        "area: tracing"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: Bluetooth Controller",
+        "area: Display"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 46626,
+      "title": "USB CDC ACM Sample Application build fail with stm32_mini_dev_blue board",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Samples",
+        "area: USB",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46632,
+      "title": "Intel CAVS: Assertion failures in tests/boards/intel_adsp/hda",
+      "expected": [
+        "area: DMA",
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Memory Management"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 46761,
+      "title": "logging: tagged arguments feature does not work with char arrays in C++",
+      "expected": [
+        "area: Formatting Output"
+      ],
+      "suggested": [
+        "area: Logging",
+        "area: Debugging",
+        "area: Kernel"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 46864,
+      "title": "Intel CAVS: cavstool_client.py sporadically fails",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Networking"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47010,
+      "title": "ACRN: failed to run the test case tests/drivers/coredump/coredump_api",
+      "expected": [
+        "area: Coredump",
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Coredump"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47061,
+      "title": "pipes: Usage between task and ISR results in corrupted pipe state",
+      "expected": [
+        "area: Kernel",
+        "area: Networking",
+        "area: Sockets",
+        "area: tracing"
+      ],
+      "suggested": [
+        "area: Task Watchdog",
+        "area: Kernel",
+        "area: Networking"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47273,
+      "title": "linker script: Vector table regression due to change in definition of _vector_end",
+      "expected": [
+        "area: ARM",
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Linker Scripts",
+        "area: Boards/SoCs",
+        "area: Modem Drivers"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47275,
+      "title": "builds are broken with gnuarmemb toolchain, due to picolibc tests/configuration",
+      "expected": [
+        "area: C Library"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Twister",
+        "area: Toolchains"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 47420,
+      "title": "Tests: unittest with new ZTEST API",
+      "expected": [
+        "area: Testsuite",
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: Tests",
+        "area: Testsuite",
+        "area: Benchmarks"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47428,
+      "title": "SRAM increase in Bluetooth [samples: bbc_microbit: pong fails to build]",
+      "expected": [
+        "area: Samples"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: Bluetooth Controller",
+        "area: Bluetooth Mesh"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47512,
+      "title": "up_squared: issues of EFI console feature",
+      "expected": [
+        "area: Base OS"
+      ],
+      "suggested": [
+        "area: Console",
+        "area: Kernel",
+        "area: Devmux"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 47588,
+      "title": "tests: sprintf: zero-length gnu_printf format string",
+      "expected": [
+        "area: Build System",
+        "area: Toolchains"
+      ],
+      "suggested": [
+        "area: Utilities",
+        "area: Tests",
+        "area: Networking"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 47652,
+      "title": "The client-server based cavstool.py might be stuck when the ROM is not start",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: LwM2M",
+        "area: Twister"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47734,
+      "title": "tests/posix/eventfd/ : failed on both nucleo_f103rb and nucleo_l073rz with 20K RAM only",
+      "expected": [
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Samples",
+        "area: Tests",
+        "area: POSIX"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47742,
+      "title": "NXP LPC MCAN driver front-end lacks pinctrl support",
+      "expected": [
+        "area: CAN",
+        "area: Devicetree Binding"
+      ],
+      "suggested": [
+        "area: Pinctrl",
+        "area: GPIO",
+        "area: Bluetooth"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47830,
+      "title": "Intel CAVS: Build failure due to #47713 PR",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: Boards/SoCs",
+        "area: USB"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47855,
+      "title": "tests: arch: arm: fpu: arch.arm.swap.common.fpu_sharing.no_optimizations - Data Access Violation - MPU Fault",
+      "expected": [
+        "area: Testsuite"
+      ],
+      "suggested": [
+        "area: ARM",
+        "area: Kernel",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    }
+  ]
+}

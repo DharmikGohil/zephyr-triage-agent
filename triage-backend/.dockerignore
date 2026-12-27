@@ -1,0 +1,7 @@
+.venv
+var
+.env
+tests
+**/__pycache__
+**/__tests__
+data/golden

@@ -1,0 +1,86 @@
+[project]
+name = "zephyr-triage-backend"
+version = "0.1.0"
+description = "Triage agent for Zephyr RTOS issues: LangGraph workflow, MCP tools, RAG and an ontology"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.20",
+    "anthropic>=2.25",
+    "chromadb>=1.0",
+    "fastapi>=0.115",
+    "httpx>=0.29",
+    "httpx2>=2.18.2",
+    "langchain-core>=1.9.7",
+    "langgraph>=1.3",
+    "langgraph-checkpoint-sqlite>=3.2",
+    "mcp>=2.4",
+    "numpy>=2.0",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "pyyaml>=6.0",
+    "rdflib>=7.6",
+    "scikit-learn>=1.5",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.18",
+    "mypy>=2.5",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+    "types-pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["src", "tests"]
+addopts = "--import-mode=importlib -q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "C4", "RUF", "PL", "ANN"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "ANN401", "RUF012", "S101"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__tests__/*" = ["ANN", "PLR"]
+"tests/*" = ["ANN", "PLR"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+explicit_package_bases = true
+exclude = ["tests/", "__tests__/"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_packages = ["domain", "infrastructure", "presentation", "bootstrap"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Clean architecture layers (bootstrap > presentation > infrastructure > domain)"
+type = "layers"
+layers = ["bootstrap", "presentation", "infrastructure", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "Domain has no framework or infrastructure library imports"
+type = "forbidden"
+source_modules = ["domain"]
+forbidden_modules = ["fastapi", "langgraph", "mcp", "chromadb", "sklearn", "numpy", "httpx", "pydantic", "rdflib", "anthropic", "yaml"]

@@ -1,0 +1,1036 @@
+{
+  "issues": 194,
+  "top1": 0.6031,
+  "top3": 0.7371,
+  "majority_baseline": 0.0979,
+  "docs_hit": 0.5103,
+  "miss_causes": {
+    "agent: the right area was in the evidence but ranked lower": 57,
+    "retrieval: no similar issue from this area was found": 19,
+    "data: no past issue in this area": 1
+  },
+  "misses": [
+    {
+      "number": 47921,
+      "title": "tests: pin_get_config failed on it8xxx2_evb",
+      "expected": [
+        "area: GPIO",
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: GPIO"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47929,
+      "title": "tests: arch: arm: arm_thread_swap: arch.arm.swap.common.no_optimizations - Data Access Violation - MPU Fault",
+      "expected": [
+        "area: Testsuite"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Boards/SoCs",
+        "area: ARM"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 47930,
+      "title": "tests: arch: arm: arm_interrupt: arch.interrupt.no_optimizations - Data Access Violation - MPU Fault",
+      "expected": [
+        "area: Testsuite"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: ARM",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 47987,
+      "title": "test: samples/boards/mec15xxevb_assy6853/power_management failed after commit 5f60164a0fc",
+      "expected": [
+        "area: Samples"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Power Management"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48056,
+      "title": "Possible null pointer dereference after k_mutex_lock times out",
+      "expected": [
+        "area: Kernel"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: Time Aware GPIO",
+        "area: Kernel"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48071,
+      "title": "mec15xxevb_assy6853: test_i2c_pca95xx failed",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: I2C",
+        "area: Kernel",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48198,
+      "title": "NPCX Tachometer driver compiled despite status = \"disabled\"",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: ARC",
+        "area: UART"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48470,
+      "title": "Inconsistent return value of uart_mux_fifo_fill when called inside/outside of an ISR",
+      "expected": [
+        "area: Console"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: UART",
+        "area: Modem Drivers"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48642,
+      "title": "nucleo_l011k4 does not build",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: Build Dashboard",
+        "area: West"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48715,
+      "title": "Enabling NET_L2_IEEE802154 and IEEE802154_RAW_MODE together breaks the build",
+      "expected": [
+        "area: IEEE 802.15.4"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: IEEE 802.15.4",
+        "area: Ethernet"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48722,
+      "title": "flash_map: pointer dereferencing causes build to fail",
+      "expected": [
+        "area: Storage"
+      ],
+      "suggested": [
+        "area: Flash",
+        "area: Samples",
+        "area: hash utils"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 48953,
+      "title": "'intel,sha' is missing binding and usage",
+      "expected": [
+        "area: Devicetree Binding",
+        "area: Crypto / RNG"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Memory Management",
+        "area: X86"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 48960,
+      "title": "coap_packet_parse() should return different values based on error type",
+      "expected": [
+        "area: Networking"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: Kernel",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 49112,
+      "title": "lack of support for lpsram cache",
+      "expected": [
+        "area: Xtensa",
+        "area: Architectures"
+      ],
+      "suggested": [
+        "area: Cache",
+        "area: Bluetooth",
+        "area: Networking"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 49164,
+      "title": "samples/arch/smp/pi/sample.smp.pi fails on a number esp32 platforms",
+      "expected": [
+        "area: Twister"
+      ],
+      "suggested": [
+        "area: Xen Platform",
+        "area: Samples",
+        "area: SPARC"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 49200,
+      "title": "Intel CAVS: Failure in tests/kernel/interrupt",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: X86"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 49203,
+      "title": "Intel CAVS15: Failure in tests/boards/intel_adsp/hda,hda_log",
+      "expected": [
+        "area: DMA"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Memory Management"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 49439,
+      "title": "test-ci: lpcxpresso54114_m4: libraries.devicetree.devices.requires test failure",
+      "expected": [
+        "area: Devicetree",
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Devicetree Binding",
+        "area: Networking"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 49711,
+      "title": "tests/arch/common/timing/arch.common.timing.smp fails for CAVS15, 18",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Precision Timing"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 49763,
+      "title": "nucleo_f767zi: sample.net.gptp build fails",
+      "expected": [
+        "area: Ethernet"
+      ],
+      "suggested": [
+        "area: Samples",
+        "area: Networking",
+        "area: Ethernet"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 49766,
+      "title": "Document downstream module configuration recommendations",
+      "expected": [
+        "area: Build System",
+        "area: Documentation"
+      ],
+      "suggested": [
+        "area: Board/SoC configuration",
+        "area: Storage",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 49790,
+      "title": "Intel CAVS25: Failure in tests/boards/intel_adsp/smoke sporadically",
+      "expected": [
+        "area: Tests"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Memory Management"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 49803,
+      "title": "I/O APIC Driver in Zephyr makes incorrect register access.",
+      "expected": [
+        "area: Interrupt Controller",
+        "area: X86"
+      ],
+      "suggested": [
+        "area: Disk Access",
+        "area: Networking",
+        "area: Bluetooth"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 49876,
+      "title": "drivers: can: twai: driver fails initialization",
+      "expected": [
+        "area: Devicetree Binding",
+        "area: Clock control"
+      ],
+      "suggested": [
+        "area: CAN",
+        "area: Disk Access",
+        "area: West"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50032,
+      "title": "tests: subsys: shell: shell.core and drivers.can.shell fails at shell_setup",
+      "expected": [
+        "area: Base OS"
+      ],
+      "suggested": [
+        "area: Shell",
+        "area: Logging",
+        "area: Bluetooth"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50106,
+      "title": "ram_report stopped working with zephyr-sdk 0.15",
+      "expected": [
+        "area: Toolchains",
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: Battery Backed RAM (bbram)",
+        "area: IEEE 802.15.4"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50107,
+      "title": "subsys: pm: device_runtime.c: compile error",
+      "expected": [
+        "area: tracing"
+      ],
+      "suggested": [
+        "area: Power Management",
+        "area: Device Model",
+        "area: PM CPU ops"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50119,
+      "title": "non-IPI path of SMP is broken",
+      "expected": [
+        "area: Kernel"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Kernel",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50146,
+      "title": "tests: kernel: mem_protect fails on ARMv6-M and ARMv8-M Baseline",
+      "expected": [
+        "area: ARM"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Userspace",
+        "area: Tests"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50165,
+      "title": "boards: riscv: ite: No flash and RAM stats are shown whenever building ITE board",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: RISCV",
+        "area: Flash",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50238,
+      "title": "ESP32: rtcio_ll_pullup_disable crash regression",
+      "expected": [
+        "area: GPIO"
+      ],
+      "suggested": [
+        "area: Bluetooth",
+        "area: Bluetooth Controller",
+        "area: Bluetooth Audio"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50255,
+      "title": "Test process crash when run twister with --coverage",
+      "expected": [
+        "area: Testsuite"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: Kernel",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50257,
+      "title": "twister: --coverage option does not work for qemu_x86_64 and other boards",
+      "expected": [
+        "area: Testsuite"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: X86",
+        "area: Kernel"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50306,
+      "title": "Not able to flash stm32h735g_disco - TARGET: stm32h7x.cpu0 - Not halted",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Flash",
+        "area: Boards/SoCs",
+        "area: Networking"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50327,
+      "title": "JLink needs flashloader for MIMXRT1060-EVK",
+      "expected": [
+        "area: West"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Flash",
+        "area: Samples"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50394,
+      "title": "RT685 flash chip size is incorrect",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Flash",
+        "area: MSPI",
+        "area: Bluetooth"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50467,
+      "title": "Possible memory corruption on ARC when userspace is enabled",
+      "expected": [
+        "area: ARC"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Userspace",
+        "area: ARC"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 50570,
+      "title": "samples/drivers/can/counter fails in twister for native_posix",
+      "expected": [
+        "area: Samples",
+        "area: CAN"
+      ],
+      "suggested": [
+        "area: Counter",
+        "area: Twister",
+        "area: CAN"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50590,
+      "title": "openocd: Can't flash on various STM32 boards",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Flash",
+        "area: Boards/SoCs",
+        "area: West"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 50970,
+      "title": "SAME54_xpro network driver not attached",
+      "expected": [
+        "area: Ethernet"
+      ],
+      "suggested": [
+        "area: Neural Networks",
+        "area: Networking",
+        "area: Counter"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 51214,
+      "title": "enc28j60 appears to be unable to correctly determine network state",
+      "expected": [
+        "area: Ethernet"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Neural Networks",
+        "area: State Machine Framework"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 51343,
+      "title": "qemu_x86_tiny doesn't place libc-hooks data in z_libc_partition",
+      "expected": [
+        "area: C Library"
+      ],
+      "suggested": [
+        "area: X86",
+        "area: C Library",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 51528,
+      "title": "spurious warnings when EXTRA_CFLAGS=-save-temps=obj is passed",
+      "expected": [
+        "area: Formatting Output"
+      ],
+      "suggested": [
+        "area: Utilities",
+        "area: Bluetooth",
+        "area: Bluetooth Audio"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 51549,
+      "title": "Memory report generation breaks if app and Zephyr is located on different Windows drives",
+      "expected": [
+        "area: Continuous Integration"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: Memory Management",
+        "area: Retained Memory"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 51731,
+      "title": "Twister has a hard dependency on ``west.log``",
+      "expected": [
+        "area: West"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: West",
+        "area: Debugging"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 51821,
+      "title": "native_posix: Cmake must be run at least twice to find ${CMAKE_STRIP}",
+      "expected": [
+        "area: Toolchains",
+        "area: Build System"
+      ],
+      "suggested": [
+        "area: native port",
+        "area: Build System",
+        "area: Toolchains"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 51829,
+      "title": "qemu_x86: upgrading to q35 breaks networking samples.",
+      "expected": [
+        "area: Ethernet"
+      ],
+      "suggested": [
+        "area: X86",
+        "area: Kernel",
+        "area: Boards/SoCs"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52216,
+      "title": "spi_transceive with DMA on a STM32 slave returns value incorrect",
+      "expected": [
+        "area: SPI"
+      ],
+      "suggested": [
+        "area: DMA",
+        "area: SPI",
+        "area: Bluetooth"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52317,
+      "title": "drivers: wifi: eswifi: Offload sockets accessing invalid net_context, resulting in errors in FLASH_SR and blocking flash use",
+      "expected": [
+        "area: Wi-Fi"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Sockets",
+        "area: Flash"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52353,
+      "title": "bug: sysbuild lost board reversion here",
+      "expected": [
+        "area: Build System",
+        "area: Sysbuild"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Sysbuild",
+        "area: Build System"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52539,
+      "title": "Broken linker script for the esp32 platform",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Linker Scripts",
+        "area: Boards/SoCs",
+        "area: UART"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52588,
+      "title": "ESP32c3 SPI driver DMA mode limited to 64 byte chunks",
+      "expected": [
+        "area: SPI"
+      ],
+      "suggested": [
+        "area: DMA",
+        "area: SPI",
+        "area: Flash"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52673,
+      "title": "mcux: flexcan: forever waiting semaphore in can_send()",
+      "expected": [
+        "area: CAN"
+      ],
+      "suggested": [
+        "area: MUX",
+        "area: Kernel",
+        "area: Networking"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 52718,
+      "title": "Simplify handling of fragments in ``net_buf``",
+      "expected": [
+        "area: Networking"
+      ],
+      "suggested": [
+        "area: CAN",
+        "area: Networking",
+        "area: Bluetooth"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53002,
+      "title": "Incorrect hardware reset cause sets for watchdog reset on stm32h743zi",
+      "expected": [
+        "area: HWINFO"
+      ],
+      "suggested": [
+        "area: Task Watchdog",
+        "area: Reset",
+        "area: Twister"
+      ],
+      "cause": "data: no past issue in this area"
+    },
+    {
+      "number": 53035,
+      "title": "tests-ci : crypto: rand32: random_ctr_drbg test No Console Output(Timeout)",
+      "expected": [
+        "area: Crypto / RNG"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Networking",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53421,
+      "title": "cpp: defined popcount macro prevents use of std::popcount",
+      "expected": [
+        "area: DAI",
+        "area: Bluetooth Mesh",
+        "area: Bluetooth",
+        "area: Toolchains"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: C++",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53455,
+      "title": "GATT: Deadlock while sending GATT notification from system workqueue thread",
+      "expected": [
+        "area: Bluetooth",
+        "area: Bluetooth Host"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: File System",
+        "area: Key-Value Storage Systems"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53488,
+      "title": "Missing UUID for PBA and TMAS",
+      "expected": [
+        "area: Bluetooth",
+        "area: Bluetooth Host"
+      ],
+      "suggested": [
+        "area: UUID",
+        "area: Kernel",
+        "area: West"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53556,
+      "title": "Cannot add multiple out-of-the-tree secure partitions",
+      "expected": [
+        "area: TF-M"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: Kernel",
+        "area: Documentation"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 53568,
+      "title": "Kconfig search has white on white text",
+      "expected": [
+        "area: Documentation Infrastructure"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: Kconfig",
+        "area: Linker Scripts"
+      ],
+      "cause": "retrieval: no similar issue from this area was found"
+    },
+    {
+      "number": 53630,
+      "title": "net: ieee802154_6lo: REGRESSION: L2 MAC byte swapping results in wrong IPHC decompression",
+      "expected": [
+        "area: IEEE 802.15.4"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: IEEE 802.15.4",
+        "area: LwM2M"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53656,
+      "title": "twister: samples: Bogus yaml for code_relocation sample",
+      "expected": [
+        "area: Samples"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: Samples",
+        "area: Linker Scripts"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53673,
+      "title": "samples: posix: gettimeofday does not build on native_posix",
+      "expected": [
+        "area: Samples"
+      ],
+      "suggested": [
+        "area: native port",
+        "area: POSIX",
+        "area: Samples"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 53696,
+      "title": "sysbuild should not parse the board revision conf",
+      "expected": [
+        "area: Build System",
+        "area: Sysbuild"
+      ],
+      "suggested": [
+        "area: Boards/SoCs",
+        "area: Build System",
+        "area: Sysbuild"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54053,
+      "title": "CI:frdm_k64f: kernel.common.stack_protection test failure",
+      "expected": [
+        "area: ARM",
+        "area: Architectures"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Kernel",
+        "area: Tests"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54078,
+      "title": "No activity on can_tx when running the ISO-TP sample",
+      "expected": [
+        "area: Samples",
+        "area: CAN"
+      ],
+      "suggested": [
+        "area: Bluetooth ISO",
+        "area: Bluetooth",
+        "area: UART"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54086,
+      "title": "test:rio:frdm_k64f: rio user_space test fails with zephyr-v3.2.0-3842-g7ffc20082023",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Tests",
+        "area: Ethernet"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54136,
+      "title": "Socket error after deregistration causes RD client state machine to re-register",
+      "expected": [
+        "area: LwM2M"
+      ],
+      "suggested": [
+        "area: Networking",
+        "area: Sockets",
+        "area: State Machine Framework"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54366,
+      "title": "tests: pin_get_config failed on it8xxx2_evb, again",
+      "expected": [
+        "area: GPIO"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: GPIO"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54428,
+      "title": "esp32 invalid flash dependencies",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Flash",
+        "area: MSPI",
+        "area: UART"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54492,
+      "title": "west: twister return code ignored by west",
+      "expected": [
+        "area: West"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: West",
+        "area: Build System"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54605,
+      "title": "native_posix_64 platform broken in Twister",
+      "expected": [
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Twister",
+        "area: native port",
+        "area: Linker Scripts"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54730,
+      "title": "intel_adsp_ace15_mtpm: cpp.main.minimal test failing",
+      "expected": [
+        "area: Toolchains",
+        "area: Build System",
+        "area: Boards/SoCs"
+      ],
+      "suggested": [
+        "area: Kernel",
+        "area: Tests",
+        "area: Memory Management"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54763,
+      "title": "doc: Copyright notice should be updated to 2015-2023",
+      "expected": [
+        "area: Documentation Infrastructure"
+      ],
+      "suggested": [
+        "area: Documentation",
+        "area: Bluetooth",
+        "area: Sensors"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54786,
+      "title": "doc: Version selector should link to latest LTS version instead of 2.7.0",
+      "expected": [
+        "area: Documentation Infrastructure"
+      ],
+      "suggested": [
+        "area: Build System",
+        "area: Boards/SoCs",
+        "area: Documentation"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    },
+    {
+      "number": 54873,
+      "title": "doc: Remove Google Analytics tracking code from generated documentation.",
+      "expected": [
+        "area: Documentation Infrastructure"
+      ],
+      "suggested": [
+        "area: Documentation",
+        "area: Build System",
+        "area: Documentation Infrastructure"
+      ],
+      "cause": "agent: the right area was in the evidence but ranked lower"
+    }
+  ]
+}
